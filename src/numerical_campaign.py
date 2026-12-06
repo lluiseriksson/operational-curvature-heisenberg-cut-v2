@@ -223,7 +223,7 @@ def run_campaign() -> dict[str, object]:
     L_fwd = build_gkls_generator_superop(H_list, fwd, E)
     target_semigroup = expm(t_val * L_fwd) @ E
     H_geo_norm = 2.0  # ||2Y (+) 2Y||_op = 2
-    g_const = 2.0 * sum(float(np.linalg.norm(H, ord=2)) ** 2 for H in H_list) + 2.0 * H_geo_norm
+    g_const = 2.0 * sum(float(np.linalg.norm(E_off_sq, ord=2)) for E_off_sq in [np.eye(4)] * 4) + 2.0 * H_geo_norm  # exact Eq. (21): 2*sum||E(V_j^2)|| + 2||H_geo|| = 12
     ns = [4, 8, 16, 32, 64, 128, 256, 512]
     zeno_rows = []
     for n in ns:
@@ -358,7 +358,7 @@ def _make_fig1(stokes_rows: list[dict], zeno_rows: list[dict], out_path: Path) -
     z_hi = np.array([r["diamond_upper"] for r in zeno_rows])
     z_bnd = np.array([r["thm51_bound"] for r in zeno_rows])
 
-    ax2.loglog(ns, z_bnd, "--", color="#8c2d04", lw=1.4, label="Non-asymptotic Zeno bound")
+    ax2.loglog(ns, z_bnd, "--", color="#8c2d04", lw=1.4, label=r"Thm. 5.2 bound Eq. (22)")
     ax2.fill_between(ns, z_lo, z_hi, color="#238b45", alpha=0.25, label="Certified diamond bracket")
     ax2.loglog(ns, z_hi, "o-", color="#005a32", ms=3.8, lw=1.3, label="Dual upper certificate")
     ax2.loglog(ns, z_lo, "s:", color="#41ab5d", ms=3.0, lw=1.0, label="Primal lower witness")

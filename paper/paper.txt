@@ -20,8 +20,9 @@ r
 curvature with an exact macroscopic readout. Let E(X) = a=1 Pa XPa L
 be the condir
 tional expectation onto the finite-dimensional block matrix algebra A = a=1 B(Ha ),
-and let Wσ (τ ) be an ordered word of short Hamiltonian kicks e−iτ adHj , each followed
-by E, in order σ. For any σ, π ∈ Sm , we prove the discrete non-Abelian Stokes law
+and let Wσ (τ ) be an ordered word starting with an initial pinching E and applying short
+Hamiltonian kicks e−iτ adHj , each followed by E, in order σ. For any σ, π ∈ Sm , we prove
+the discrete non-Abelian Stokes law
 3
 Wσ (τ ) − Wπ (τ ) = −iτ 2 adFσ,π E + Rσ,π (τ ),
 ∥Rσ,π (τ )∥⋄ ≤ 83 Sfull
@@ -73,7 +74,7 @@ Section 9 architecture layers are machine-checked in standalone zero-Mathlib Lea
 (30 declarations, zero sorry, zero warnings, zero custom axioms), complemented by an
 AST-audited zero-float SymPy verifier and a separated numerical campaign at https:
 //github.com/lluiseriksson/operational-curvature-heisenberg-cut-v2
-(v1.0.0) and https://airr.science/papers/ARR-2026-0FF03PQCTD89KBTM/.
+(v1.0.1) and https://airr.science/papers/ARR-2026-0FF03PQCTD89KBTM/.
 
 1
 
@@ -735,15 +736,25 @@ P
 ∗ J
 2
 and Λj (X) := 2 {Mj , X} with Mj := a̸=b Jj,ba
-j,ba = E(Vj ) ⪰ 0. For any CP map Φj , its
+j,ba = E(Vj ) ⪰ 0. For any completely
 ∗
-diamond norm equals ∥Φj (I)∥ = ∥Mj ∥ [17]. For the anticommutator, ∥Λj ∥⋄ ≤ 12 (∥Mj ∥ +
+positive map Φ, its diamond norm equals ∥Φ∥⋄ = ∥Φ (I)∥ [17]; here the Hilbert–Schmidt
+P
+∗
+∗ XJ
+∗
+adjoint is Φ∗j (X) = a̸=b Jj,ba
+j,ba (and in fact Φj = Φj because Hj = Hj implies
+∗
+Jj,ba
+= Jj,ab ), so ∥Φj ∥⋄ = ∥Φ∗j (I)∥ = ∥Mj ∥. For the anticommutator, ∥Λj ∥⋄ ≤ 21 (∥Mj ∥ +
 e j ∥⋄ ≤ 2∥Mj ∥ = 2∥E(V 2 )∥. Finally, since Pa V 2 Pa = Pa Hj (I −
 ∥Mj ∥) = ∥Mj ∥. Hence ∥D
 j
 j
+2
 σ ∥⋄ ≤
-Pa )Hj Pa ⪯ Pa Hj2 Pa ⪯ ∥Hj ∥2 Pa , we have ∥E(Vj2 )∥ ≤ ∥Hj ∥2 . Adding ∥ − i adHgeo
+Pa )Hj Pa ⪯ Pa Hj Pa ⪯ ∥Hj ∥2 Pa , we have ∥E(Vj2 )∥ ≤ ∥Hj ∥2 . Adding ∥ − i adHgeo
 σ
 2∥Hgeo ∥ proves (21).
 
@@ -831,11 +842,11 @@ P
 
 m
 1X
-1X
 1 ′′
+1X
+Wσ (0) = −
 Kj E +
 [Aσ , Aσs ]E = Lσ E.
-Wσ (0) = −
 2
 2 j=1
 2 r<s r
@@ -845,32 +856,37 @@ Hence the single-step remainder satisfies ∥Wσ (τ ) − (E + τ 2 Lσ E)∥�
 proof of Theorem 3.1. Put s := t/n ≥ 0, τ := s, and Ms := esLeσ E. By Lemma 5.1,
 Lekσ E = E Lekσ E = Lkσ E for all k ≥ 0, so Ms = esLσ E and Mns = (esLeσ E)n = ensLeσ E = etLσ E.
 Power-series estimation with Lemma 5.1 gives
+
+∥Ms − (E + sLσ E)∥⋄ =
+
 ∞ k
 X
 s
 
-∥Ms − (E + sLσ E)∥⋄ =
-
+k!
 k=2
 
-k!
-
-Lekσ E
+Lek E
 
 ≤
+
+σ
+
 ⋄
 
 ∞ k k
 X
 s g
 
-1
-≤ s2 gσ2 esgσ .
-k!
-2
 σ
 
 k=2
+
+k!
+
+1
+≤ s2 gσ2 esgσ .
+2
 
 Both Wσ (τ ) and Ms are CPTP contractions (∥ · ∥⋄ = 1), so telescoping yields
 ∥Wσ (τ )
@@ -887,11 +903,16 @@ X
 k=0
 
 and the triangle inequality around E + sLσ E gives (22).
-σ = 1P
+8
+
+σ = 1
 Equation (23) follows immediately from (19) and (13), since Hgeo
 j<k χσ (j, k) i[hj , hk ].
 2
 Differentiability at t = 0 and Lemma 4.1 yield (24). Finally, Duhamel’s formula on B(H),
+
+P
+
 etLσ E − etLπ E =
 e
 
@@ -907,9 +928,7 @@ e
 e
 
 together with CPTP contractivity ∥esLe∥⋄ = 1 and Lemma 4.1, yields (25).
-8
-
-rev
+rev
 
 σ
 σ while leaving the leakage
@@ -985,7 +1004,9 @@ Proposition 6.1 separates structural curvature (Fσ,π ∈
 / Z(A)) from contextual erasure
 (T adFσ,π EU = 0), providing the finite-dimensional equivalence criterion for transporting an
 operational Heisenberg cut through a circuit (cf. [4]).
-Proposition 6.2 (Inverse-success amplification under postselection). Let J : B(H) →
+9
+
+Proposition 6.2 (Inverse-success amplification under postselection). Let J : B(H) →
 B(Hout ) be a completely positive trace-nonincreasing success branch, and let ρ ∈ D(H) be
 a tested input whose branch success probabilities satisfy p := Tr[J (Wσ (τ )(ρ))] ≥ η > 0 and
 suc
@@ -993,9 +1014,9 @@ q := Tr[J (Wπ (τ )(ρ))] ≥ η > 0. Writing ρsuc
 σ := J (Wσ (τ )(ρ))/p and ρπ := J (Wπ (τ )(ρ))/q,
 1 suc
 ∥J (Wσ (τ ) − Wπ (τ ))∥⋄
-∥ρσ − ρsuc
+∥ρ − ρsuc
 π ∥1 ≤ min 1,
-2
+2 σ
 η
 
 
@@ -1003,13 +1024,12 @@ q := Tr[J (Wπ (τ )(ρ))] ≥ η > 0. Writing ρsuc
 
 .
 
-The scaling 1/η is sharp and cannot be replaced by any η-independent constant.
-Proof. Given in Appendix B together with the matching sharpness example.
-9
-
 (29)
 
-7
+The scaling 1/η is sharp and cannot be replaced by any η-independent constant.
+Proof. Given in Appendix B together with the matching sharpness example.
+
+7
 
 Universality, the three-kick threshold, and the classical
 boundary
@@ -1049,7 +1069,9 @@ e but carries zero
 The diffusive limit etLσ E can still induce classical record mixing through D,
 non-Abelian curvature.
 
-8
+10
+
+8
 
 Sharp qubit action laws: L1 isoperimetry and L2 Wirtinger
 bounds
@@ -1061,10 +1083,10 @@ j := hj − 2 Tr(hj )I, expand each traceless retained kick in the Pauli basis �
 htl
 j = vj · σ
 
-(vj ∈ R3 ),
-
 m
 X
+
+(vj ∈ R3 ),
 
 vj = 0,
 
@@ -1084,9 +1106,9 @@ X
 
 |vj |,
 
-j=1
-
 E2 =
+
+j=1
 
 m
 X
@@ -1097,7 +1119,6 @@ j=1
 
 (31)
 P
-v
 Because m
 =
 0,
@@ -1118,6 +1139,7 @@ of
 a
 closed
 polygonal
+v
 1
 m
 j=1 j
@@ -1133,11 +1155,9 @@ qk × qk+1 .
 2 1≤j<k≤m
 2 k=0
 
-10
-
 (32)
 
-By the Pauli commutation identity i[v · σ, w · σ] = −2(v × w) · σ, summing (19) gives the
+By the Pauli commutation identity i[v · σ, w · σ] = −2(v × w) · σ, summing (19) gives the
 exact holonomy–area correspondence
 Hgeo = (−2A) · σ,
 
@@ -1165,7 +1185,9 @@ with projected edges wk := zk+1 − zk (indices modulo m). Orthogonal projection
 P
 the component of qk × qk+1 along n̂, so |A| = Asigned (z) := 12 Im m−1
 k=0 zk zk+1 , while
-|wk |2 ≤ |vk+1 |2 (with equality for all k iff the chain lies in a plane parallel to n̂⊥ ).
+2
+2
+|wk | ≤ |vk+1 | (with equality for all k iff the chain lies in a plane parallel to n̂⊥ ).
 P
 −kℓ with ω := e2πi/m . Then z =
 Take the discrete Fourier transform ẑℓ := m−1
@@ -1192,28 +1214,29 @@ Parseval’s
 identity,
 ℓ
 ℓ
-ℓ
-ℓ=0
+ℓ=0 ℓ
 m−1
 X
-k=0
-
-|wk |2 =
 
 X
 4 m−1
 πℓ
+|wk | =
 sin2
 |ẑℓ |2 ,
-m ℓ=1
 m
+m
+k=0
+ℓ=1
 
+
+2
 
 
 
 X
-1 m−1
 1
+1 m−1
 Asigned (z) = Im
 |ẑℓ |2 ω ℓ
 2
@@ -1259,6 +1282,9 @@ m
 
 cos
 
+πℓ
+m
+
 
 
 |ẑℓ |2
@@ -1267,14 +1293,16 @@ m−1
 X
 X
 cot(π/m) 4 m−1
-πℓ
 1
 E2
+2 πℓ
+2
 ·
-sin2
-|ẑℓ |2 =
+sin
+|ẑℓ | =
 |wk |2 ≤
 .
+≤
 4
 m ℓ=1
 m
@@ -1283,16 +1311,13 @@ m
 
 
 
-≤
-
-πℓ
-m
-
 
 
 (37)
 
-Multiplying by 4 gives (34). Equality requires (a) |wk | = |vk+1 | for all k (planarity), (b)
+11
+
+Multiplying by 4 gives (34). Equality requires (a) |wk | = |vk+1 | for all k (planarity), (b)
 ẑℓ = 0 for all ℓ ∈
 / {0, 1, m − 1}, and (c) no cancellation between the opposite-sign modes
 ℓ = 1 and ℓ = m − 1 in (36), so at most one of ẑ1 , ẑm−1 is nonzero. Thus zk = c0 + ce±2πik/m ,
@@ -1303,18 +1328,15 @@ Remark 8.2 (Exact rational sum-of-squares certificates for m = 3, 4). For m = 4
 
 E2 ∓ 4Asigned = |z0 − z1 + z2 − z3 |2 + (x0 − x2 ) ∓ (y1 − y3 ) + (y0 − y2 ) ± (x1 − x3 )
 
-11
-
 2
 
 ≥ 0,
 
-whose vanishing
+whose vanishing
 √ directly characterizes positively or negatively oriented squares. For m = 3
 (tan(π/3) = 3) with planar edges u = (a, b), v = (c, d), w = −(u + v), it yields the exact
 degree-4 sum-of-squares identity
-4 E22 − 48A2signed = (2c + a)2 + (2d + b)2 − 3(a2 + b2 )
-
+4E22 − 192A2signed = (2c + a)2 + (2d + b)2 − 3(a2 + b2 )
 
 2
 2
@@ -1384,11 +1406,12 @@ We prove (39) and its equality characterization by strong induction on m. Base c
 m ∈ {1, 2, 3}. For m ∈ {1, 2}, Asigned (P ) = 0 identically. For m = 3 with side lengths
 a, b, c ≥ 0 and perimeter L = a + b + c, Heron’s formula and the cubic AM–GM inequality
 (machine-checked over Z in Lean 4) give
-16Asigned (P )2 = L(L − 2a)(L − 2b)(L − 2c) ≤ L
+16Asigned (P ) = L(L − 2a)(L − 2b)(L − 2c) ≤ L
+2
 
  3
-
 L
+
 3
 
 =
@@ -1401,7 +1424,9 @@ L4
 with equality for L > 0 iff a = b = c (an equilateral triangle).
 Inductive step (m ≥ 4). Assume (39) holds for all closed chains with fewer than m edges,
 and let P be any closed planar m-gon with L(P ) > 0.
-Case 1: Zero-length edge or collinear consecutive edges. If some edge has length 0, or
+12
+
+Case 1: Zero-length edge or collinear consecutive edges. If some edge has length 0, or
 if two consecutive edges pj−1 → pj → pj+1 are collinear (including backtracking), deleting
 vertex pj produces a closed (m−1)-gon P ′ with identical signed area Asigned (P ′ ) = Asigned (P )
 (since △(pj−1 , pj , pj+1 ) has signed area 0) and L(P ′ ) ≤ L(P ) by the triangle inequality. By
@@ -1411,9 +1436,7 @@ Case 2: Self-intersecting (non-simple) chain. Suppose no consecutive edges are d
 or collinear, yet two non-adjacent closed edges ea = [pa−1 , pa ] and eb = [pb−1 , pb ] share a
 point q ∈ ea ∩ eb . Splitting at q decomposes P into two closed chains P1 , P2 sharing vertex
 q. Count edges (k1 , k2 ) in the three subcases:
-12
-
-• q interior to both ea , eb : k1 + k2 = m + 2 with k1 , k2 ≥ 3 (since ea , eb are non-adjacent),
+• q interior to both ea , eb : k1 + k2 = m + 2 with k1 , k2 ≥ 3 (since ea , eb are non-adjacent),
 hence k1 , k2 ≤ m − 1;
 • q a vertex of one edge and interior to the other: k1 + k2 = m + 1 with k1 , k2 ≥ 2, hence
 k1 , k2 ≤ m − 1;
@@ -1439,30 +1462,35 @@ between its endpoints). If P is non-convex then either k < m (giving strict ineq
 ck < cm ) or ΩP ⊊ Q (strictly increasing area).
 Case 4: Convex m-gons. Fix L > 0. By compactness of the space of closed planar
 m-gons of perimeter L anchored at p0 = 0, |Asigned | attains a global maximum at some
-m-gon P ∗ . Because a regular m-gon achieves cm L2 > cm−1 L2 , Cases 1–3 force P ∗ to be
-a strictly convex m-gon with m positive edges and no π-angles. Fixing all vertices of P ∗
-except pj , the sum |pj − pj−1 | + |pj+1 − pj | is constant, constraining pj to an ellipse with foci
-pj−1 , pj+1 ; the height of △(pj−1 , pj , pj+1 ) above the base pj−1 pj+1 is uniquely maximized at
-the co-vertex where |pj − pj−1 | = |pj+1 − pj |. Hence P ∗ is equilateral: |wk | = L/m for all k,
+m-gon P ∗ . Because a regular m-gon achieves cm L2 > cm−1 L2 (ruling out Cases 1–2 and
+Case 3 with k < m), and any simple non-convex m-gon with k = m has strictly smaller area
+than its convex hull Q = conv(P ) rescaled to perimeter L (since Area(ΩP ) < Area(Q) and
+L(Q) ≤ L), Cases 1–3 force P ∗ to be a strictly convex m-gon with m positive edges and no
+π-angles. Fixing all vertices of P ∗ except pj , the sum |pj − pj−1 | + |pj+1 − pj | is constant,
+constraining pj to an ellipse with foci pj−1 , pj+1 ; the height of △(pj−1 , pj , pj+1 ) above the
+base pj−1 pj+1 is uniquely maximized at the co-vertex where |pj − pj−1 | = |pj+1 − pj |. Hence
 P
 2
 2
-so m
-k=1 |wk | = L /m. Applying Theorem 8.1 immediately yields
+P ∗ is equilateral: |wk | = L/m for all k, so m
+k=1 |wk | = L /m. Applying Theorem 8.1
+immediately yields
 |Asigned (P ∗ )| ≤
 
 m
 X
 1
 L2
-|wk |2 =
 = cm L2 ,
+|wk |2 =
 4 tan(π/m) k=1
 4m tan(π/m)
 
 with equality if and only if P ∗ is a regular convex m-gon. Multiplying (39) by 4 and using
 κ = 4|A| completes the proof.
-2 /m ≤ E , so Theorem 8.3 is strictly sharper than Theorem 8.1
+13
+
+2 /m ≤ E , so Theorem 8.3 is strictly sharper than Theorem 8.1
 By Cauchy–Schwarz, Sret
 2
 on non-equilateral loops, while both share the exact same regular-polygon maximizers.
@@ -1480,57 +1508,7 @@ m→∞
 Both laws are invariant under block-scalar shifts and govern retained action only; offblock couplings Vj may be tuned independently to engineer the dissipative gap at their own
 laboratory cost.
 
-13
-
-Table 1: Exact and independently verified quantities for the Section 9 integer-Pauli architecture (42).
-
 9
-
-Quantity
-
-Exact value
-
-Verification route
-
-fwd
-Forward Hgeo
-rev
-Reverse Hgeo
-
-Forward–reverse flux Ffwd,rev
-Single-orientation curvature κ
-Retained L1 /L2 actions (Sret , E2 )
-
-2Y ⊕ 2Y
-−2Y ⊕ −2Y
-4Y ⊕ 4Y
-4
-(4, 4)
-
-Full spectral action Sfull / gfwd
-Forward–reverse diamond coeff.
-Stokes law (all 242 = 576 pairs)
-Half-Gram char. poly. / gap
-Fixed-point algebra ker G
-
-√
-2 + 3 2 / 24
-8
-0 residual
-λ(λ − 4)6 (λ − 8) / 4
-CI4 (primitive)
-
-Lean 4 (arch_twoHgeo_fwd) + SymPy
-Lean 4 (arch_twoHgeo_rev) + SymPy
-Lean 4 (arch_flux_fwd_rev) + SymPy
-Exact block spectrum + Lean 4
-Exact Pauli norms; saturates Thms. 8.3–
-8.1
-Exact SymPy eigenvalue spectrum
-Lemma 4.1 + primal–dual bracket [8, 8]
-Exact SymPy (zero-float)
-Lean 4 (all 8 eigenmodes) + SymPy
-Lean 4 (arch_fixed_algebra_primitive)
 
 Exact integer-Pauli architecture and machine-checked audit
 
@@ -1549,19 +1527,23 @@ Vj∗ hj
 (V1 , V2 , V3 , V4 ) = (I, X, Z, Y ).
 
 (42)
-P
-Every retained block kick is traceless and unit-norm, 4j=1 hj = 0 (balanced), and the
-√
-full-Hamiltonian
-spectral norms are ∥H1 ∥ = 2 and ∥H2 ∥ = ∥H3 ∥ = ∥H4 ∥ = 2, giving
-√
+Here the off-block operator (id −E)(Hj ) has upper-right 2 × 2 block Vj , so E((id −E)(Hj )2 ) =
+Vj Vj∗ ⊕ Vj∗ Vj = I4 for each j. Every retained block kick is traceless and unit-norm,
 P4
-fwd ∥ = 2(4 + 2 + 2 + 2) + 4 = 24.
-Sfull = 2 + 3 2 and gfwd = 2 j=1 ∥Hj ∥2 + 2∥Hgeo
+and the full-Hamiltonian spectral norms are ∥H1 ∥ = 2 and
+j=1 hj = 0 (balanced), √
+√
+∥H2 ∥ = ∥H3 ∥ = ∥H4 ∥ = 2, giving Sfull = 2 + 3 2 and exact (21) generator constant
+P4
+fwd ∥ = 2(4) + 4 = 12 (tightening the coarser upper
+gfwd = 2 j=1 ∥E((id −E)(Hj )2 )∥ + 2∥Hgeo
+P4
+fwd ∥ = 24).
+bound 2 j=1 ∥Hj ∥2 + 2∥Hgeo
 In each qubit block, the retained edges trace a unit square in the x-z plane, giving
 fwd
-= 2Y ⊕ 2Y,
 Hgeo
+= 2Y ⊕ 2Y,
 
 rev
 Hgeo
@@ -1593,65 +1575,59 @@ det(λI8 − G) = λ(λ − 4)6 (λ − 8),
 yielding exact half-Gram spectrum {0, 4, 4, 4, 4, 4, 4, 8} and dissipative spectral gap 4.
 Three-layer reproducible verification. The accompanying MIT repository https:
 //github.com/lluiseriksson/operational-curvature-heisenberg-cut-v2 (release
-v1.0.0) separates formal, symbolic, and numerical verification strictly:
+v1.0.1) separates formal, symbolic, and numerical verification strictly:
 1. Standalone zero-Mathlib Lean 4.36.0 formalization (lean/OperationalCurvature.lean,
 audited via lean/AuditAxioms.lean with lean -DwarningAsError=true): 30 exported declarations with zero sorry, zero warnings, zero native_decide, and zero
 custom axioms (summarized in Table 2).
 14
 
-(b) Balanced diffusive Zeno convergence
+Table 1: Exact and independently verified quantities for the Section 9 integer-Pauli architecture (42).
+Quantity
+
+Exact value
+
+Verification route
+
 fwd
+Forward Hgeo
+rev
+Reverse Hgeo
 
-10−2
+Forward–reverse flux Ffwd,rev
+Single-orientation curvature κ
+Retained L1 /L2 actions (Sret , E2 )
 
-Semigroup error ‖Wfwd(√ t/n )n − et ‖ ⋄
+2Y ⊕ 2Y
+−2Y ⊕ −2Y
+4Y ⊕ 4Y
+4
+(4, 4)
 
-Diamond-norm residual ‖Rfwd, rev(τ)‖ ⋄
+Full spectral action Sfull / gfwd
+Forward–reverse diamond coeff.
+Stokes law (all 242 = 576 pairs)
+Half-Gram char. poly. / gap
+Fixed-point algebra ker G
 
-(a) Discrete Stokes remainder
-10−3
-10−4
-10−5
-10−6
-10−7
+√
+2 + 3 2 / 12
+8
+0 residual
+λ(λ − 4)6 (λ − 8) / 4
+CI4 (primitive)
 
-3
-Thm. 3.1 bound 83 Sfull
-τ3
-Certified diamond bracket
-Dual upper cert. ( ≥ ‖R‖ ⋄ )
-Primal pure-state lower
-∝ τ 3 reference
+Lean 4 (arch_twoHgeo_fwd) + SymPy
+Lean 4 (arch_twoHgeo_rev) + SymPy
+Lean 4 (arch_flux_fwd_rev) + SymPy
+Exact block spectrum + Lean 4
+Exact Pauli norms; saturates Thms. 8.3–
+8.1
+Exact SymPy spectrum + Eq. (21)
+Lemma 4.1 + primal–dual bracket [8, 8]
+Exact SymPy (zero-float)
+Lean 4 (all 8 eigenmodes) + SymPy
+Lean 4 (arch_fixed_algebra_primitive)
 
-10−8
-2 × 10−33 × 104−×3 10−36 × 10−3 10−2
-Kick scale τ
-
-2 × 10−23 × 10−2
-
-101
-100
-10−1
-10−2
-
-Thm. 5.1 bound Eq. (13)
-Certified diamond bracket
-Dual upper certificate
-Primal lower witness
-∝ n −1/2 reference
-
-101
-102
-Zeno cycle count n (at t = 1/4)
-
-Figure 1: Certified diamond-norm verification on the four-kick integer-Pauli architecture (42).
-(a) After subtracting the discrete Stokes quadratic term −iτ 2 adFfwd,rev E, the certified
-diamond-norm bracket for ∥Rfwd,rev (τ )∥⋄ scales as τ 3 (fitted dual-certificate slope 3.078)
-3 τ 3 . (b) At diffusive scaling (t = 1/4),
-and stays strictly below the Theorem 3.1 bound 83 Sfull
-p
-the diamond-norm error ∥Wfwd ( t/n)n − etLfwd E∥⋄ decays as n−1/2 (fitted slope −0.502)
-strictly below the Theorem 5.2 non-asymptotic bound (22).
 2. AST-audited zero-float exact SymPy verifier (src/verify_zero_float.py, enforced by
 pytest -W error in tests/test_zero_float.py): forbids all float literals, float(),
 evalf(), and numeric libraries; certifies the Jacobi adjoint identity, Lemma 4.1 purestate witness, 3 × 3 Schur–Horn construction, exact regular m-gon saturation (m ∈
@@ -1682,7 +1658,100 @@ The theory has clear scope boundaries and failure modes:
 • Structural flatness: Curvature vanishes identically for rank-one records (da = 1,
 Corollary 7.2), pairwise commuting retained kicks (Corollary 3.2), or balanced two-kick
 loops (Theorem 7.1).
+• Contextual erasure: A nonzero structural flux Fσ,π can be hidden by restricted input
+preparation U or downstream dephasing T whenever T adFσ,π EU = 0 (Proposition 6.1).
+• Balance and finite dimensions: Without first-order balance ( j hj ∈ Z(A)), an O(τ )
+ballistic drift dominates the diffusive scaling. Finite dimensionality avoids unboundedgenerator domain subtleties.
+P
+
 15
+
+(b) Balanced diffusive Zeno convergence
+fwd
+
+10−2
+
+Semigroup error ‖Wfwd(√ t/n )n − et ‖ ⋄
+
+Diamond-norm residual ‖Rfwd, rev(τ)‖ ⋄
+
+(a) Discrete Stokes remainder
+10−3
+10−4
+10−5
+10−6
+
+3
+Thm. 3.1 bound 83 Sfull
+τ3
+Certified diamond bracket
+Dual upper cert. ( ≥ ‖R‖ ⋄ )
+Primal pure-state lower
+∝ τ 3 reference
+
+10−7
+
+10−8
+2 × 10−33 × 104−×3 10−36 × 10−3 10−2
+Kick scale τ
+
+2 × 10−23 × 10−2
+
+101
+
+100
+
+10−1
+
+10−2
+
+Thm. 5.2 bound Eq. (22)
+Certified diamond bracket
+Dual upper certificate
+Primal lower witness
+∝ n −1/2 reference
+
+101
+102
+Zeno cycle count n (at t = 1/4)
+
+Figure 1: Certified diamond-norm verification on the four-kick integer-Pauli architecture (42).
+(a) After subtracting the discrete Stokes quadratic term −iτ 2 adFfwd,rev E, the certified
+diamond-norm bracket for ∥Rfwd,rev (τ )∥⋄ scales as τ 3 (fitted dual-certificate slope 3.078)
+3 τ 3 . (b) At diffusive scaling (t = 1/4),
+and stays strictly below the Theorem 3.1 bound 83 Sfull
+p
+the diamond-norm error ∥Wfwd ( t/n)n − etLfwd E∥⋄ decays as n−1/2 (fitted slope −0.502)
+strictly below the Theorem 5.2 non-asymptotic bound (22).
+• Higher-rank action optimality: Theorems 8.1 and 8.3 are sharp specifically for a twodimensional qubit block. Optimal synthesis for higher-rank blocks (da ≥ 3) leads to
+a noncommutative matrix isoperimetric / inverse-commutator problem governed by
+Horn–Littlewood–Richardson inequalities, investigated in companion works [7, 6, 5].
+Every main theorem is directly falsifiable: a counterexample to (10) would violate
+convergence of τ −2 (Wσ (τ ) − Wπ (τ )) to −i adFσ,π E; a counterexample to (15) would separate
+∥ − i adF E∥⋄ from oscA (F ); and a counterexample to (38) or (34) would exhibit a balanced
+qubit loop exceeding the regular-m-gon ceiling.
+
+11
+
+Conclusion
+
+A fixed degenerate record projection endows the space of short-operation orderings with an
+exact, ancilla-free measurable non-Abelian curvature. Pairwise inversions yield a discrete
+Stokes flux Fσ,π ; its exact diamond norm equals the maximal block spectral diameter
+oscA (Fσ,π ); first-order balance integrates it at rate O(n−1/2 ) into distinct diffusive quantum
+Markov semigroups sharing a common leakage dissipator; and in a qubit block its synthesis
+cost is sharply governed by both L1 polygonal isoperimetry and L2 discrete Wirtinger
+optimality. Degenerate records are the minimal quantum substrate, three balanced kicks are
+the minimal nonflat loop, and regular planar polygons are the unique finite-switch optimal
+controls.
+Data and code availability. All LaTeX sources, the standalone zero-Mathlib Lean 4.36.0
+formalization and axiom audit, the AST-audited zero-float SymPy verifier and pytest suite,
+the separated deterministic numerical campaign, JSON certificates, and vector PDF figures
+are archived under MIT (code) and CC-BY-4.0 / CC0-1.0 (manuscript/data) licenses at
+https://github.com/lluiseriksson/operational-curvature-heisenberg-cut-v2
+(release v1.0.1) and AIRR record https://airr.science/papers/ARR-2026-0FF03PQCT
+D89KBTM/. No external experimental datasets are used.
+16
 
 Sharp Polygonal Action Frontier vs. 2,000 Random 3D Closed Loops
 Seeded 3D random loops (Sret/√ κ , N = 2000)
@@ -1727,35 +1796,81 @@ compared against 2,000 seeded random closed 3D loops (200 per m ∈ {3, . . . , 
 2).
 p
 
-• Contextual erasure: A nonzero structural flux Fσ,π can be hidden by restricted input
-preparation U or downstream dephasing T whenever T adFσ,π EU = 0 (Proposition 6.1).
-• Balance and finite dimensions: Without first-order balance ( j hj ∈ Z(A)), an O(τ )
-ballistic drift dominates the diffusive scaling. Finite dimensionality avoids unboundedgenerator domain subtleties.
+AI-assistance disclosure. This work was directed by Lluis Eriksson, who verified every
+mathematical statement and proof. AI systems (OpenAI Codex in v1; Google Antigravity
+in this v2 upgrade) assisted with literature verification, proof strengthening, Lean 4 formalization, symbolic and numerical verification code, figure generation, and manuscript editing.
+Responsibility for all claims remains solely with the author.
+
+A
+
+Second-order word algebra
+
+Put Dj := adHj on B(H). For X ∈ A, decomposing Hj = hj + Vj with hj = E(Hj ) ∈ A and
+Vj = (id −E)(Hj ) gives EDj (X) = [hj , X] = Aj (X) and (id −E)Dj (X) = [Vj , X] = Cj (X).
+Therefore,
+EDj2 E(X) = EDj EDj (X) + (id −E)Dj (X) = A2j (X) + Kj (X).
+
+
+Hence each pinched kick factor restricted to A expands as
+Tj (τ ) := Ee−iτ Dj E A = I − iτ Aj −
+
+τ2 2
+(A + Kj ) + O⋄ (|τ |3 ).
+2 j
+
+(45)
+
+Multiplying Tσm (τ ) · · · Tσ1 (τ ) in order σ yields
+Wσ (τ ) A = I − iτ
+
+m
+X
+j=1
+
+Aj −
+
+m
+X
+τ2 X
+(A2j + Kj ) − τ 2
+Aσs Aσr + O⋄ (|τ |3 ).
+2 j=1
+1≤r<s≤m
+
+(46)
+
+Subtracting (46) for two permutations cancels all single-label terms (including every leakage
+Gramian Kj ) and leaves only the inverted commutators [Aj , Ak ] = −i adi[hj ,hk ] |A . Under
+P
+P
+P
+P
+first-order balance j Aj = 0, the identity 0 = ( j Aj )2 = j A2j + r<s (Aσs Aσr + Aσr Aσs )
+rearranges (46) to
+−
+
+m
+X
+1X
+1 X
+σ
+A2j −
+Aσs Aσr =
+[Aσ , Aσs ] = −i adHgeo
+,
+A
+2 j=1
+2 1≤r<s≤m r
+1≤r<s≤m
+
+recovering Lσ = − 21
+
+σ |A in (19).
+j Kj − i adHgeo
+
 P
 
-• Higher-rank action optimality: Theorems 8.1 and 8.3 are sharp specifically for a twodimensional qubit block. Optimal synthesis for higher-rank blocks (da ≥ 3) leads to
-a noncommutative matrix isoperimetric / inverse-commutator problem governed by
-Horn–Littlewood–Richardson inequalities, investigated in companion works [7, 6, 5].
-Every main theorem is directly falsifiable: a counterexample to (10) would violate
-convergence of τ −2 (Wσ (τ ) − Wπ (τ )) to −i adFσ,π E; a counterexample to (15) would separate
-∥ − i adF E∥⋄ from oscA (F ); and a counterexample to (38) or (34) would exhibit a balanced
-qubit loop exceeding the regular-m-gon ceiling.
-
-11
-
-Conclusion
-
-A fixed degenerate record projection endows the space of short-operation orderings with an
-exact, ancilla-free measurable non-Abelian curvature. Pairwise inversions yield a discrete
-Stokes flux Fσ,π ; its exact diamond norm equals the maximal block spectral diameter
-oscA (Fσ,π ); first-order balance integrates it at rate O(n−1/2 ) into distinct diffusive quantum
-Markov semigroups sharing a common leakage dissipator; and in a qubit block its synthesis
-cost is sharply governed by both L1 polygonal isoperimetry and L2 discrete Wirtinger
-optimality. Degenerate records are the minimal quantum substrate, three balanced kicks are
-the minimal nonflat loop, and regular planar polygons are the unique finite-switch optimal
-controls.
-
-16
+17
 
 Table 2:
 Summary of the 30 machine-checked Lean 4.36.0 declarations in
@@ -1803,6 +1918,8 @@ bounds
 Postselection bound
 Sec. 9 architecture
 
+B
+
 Thms. 3.1, 5.2
 Lemma 4.1
 Thm. 7.1
@@ -1812,91 +1929,6 @@ Sec. 8, Thms. 8.1, 8.3
 Prop. 6.2, App. B
 Sec. 9, Table 1
 
-Data and code availability. All LaTeX sources, the standalone zero-Mathlib Lean 4.36.0
-formalization and axiom audit, the AST-audited zero-float SymPy verifier and pytest suite,
-the separated deterministic numerical campaign, JSON certificates, and vector PDF figures
-are archived under MIT (code) and CC-BY-4.0 / CC0-1.0 (manuscript/data) licenses at
-https://github.com/lluiseriksson/operational-curvature-heisenberg-cut-v2
-(release v1.0.0) and AIRR record https://airr.science/papers/ARR-2026-0FF03PQCT
-D89KBTM/. No external experimental datasets are used.
-AI-assistance disclosure. This work was directed by Lluis Eriksson, who verified every
-mathematical statement and proof. AI systems (OpenAI Codex in v1; Google Antigravity
-in this v2 upgrade) assisted with literature verification, proof strengthening, Lean 4 formalization, symbolic and numerical verification code, figure generation, and manuscript editing.
-Responsibility for all claims remains solely with the author.
-
-A
-
-Second-order word algebra
-
-Put Dj := adHj on B(H). For X ∈ A, decomposing Hj = hj + Vj with hj = E(Hj ) ∈ A and
-Vj = (id −E)(Hj ) gives EDj (X) = [hj , X] = Aj (X) and (id −E)Dj (X) = [Vj , X] = Cj (X).
-Therefore,
-EDj2 E(X) = EDj EDj (X) + (id −E)Dj (X) = A2j (X) + Kj (X).
-
-
-Hence each pinched kick factor restricted to A expands as
-Tj (τ ) := Ee−iτ Dj E A = I − iτ Aj −
-
-τ2 2
-(A + Kj ) + O⋄ (|τ |3 ).
-2 j
-
-(45)
-
-Multiplying Tσm (τ ) · · · Tσ1 (τ ) in order σ yields
-Wσ (τ ) A = I − iτ
-
-m
-X
-j=1
-
-Aj −
-
-m
-X
-τ2 X
-(A2j + Kj ) − τ 2
-Aσs Aσr + O⋄ (|τ |3 ).
-2 j=1
-1≤r<s≤m
-
-17
-
-(46)
-
-Subtracting (46) for two permutations cancels all single-label terms (including every leakage
-Gramian Kj ) and leaves only the inverted commutators [Aj , Ak ] = −i adi[hj ,hk ] |A . Under
-P
-P
-P
-P
-first-order balance j Aj = 0, the identity 0 = ( j Aj )2 = j A2j + r<s (Aσs Aσr + Aσr Aσs )
-rearranges (46) to
-m
-X
-1 X
-1X
-σ
-,
-−
-A2j −
-Aσs Aσr =
-[Aσr , Aσs ] = −i adHgeo
-A
-2 j=1
-2
-1≤r<s≤m
-1≤r<s≤m
-
-recovering Lσ = − 21
-
-B
-
-σ |A in (19).
-j Kj − i adHgeo
-
-P
-
 Normalization under a rare postselection branch
 
 Let A := J (Wσ (τ )(ρ)) ⪰ 0 and B := J (Wπ (τ )(ρ)) ⪰ 0 be subnormalized branch outputs
@@ -1905,14 +1937,15 @@ and |p − q| = | Tr(A − B)| ≤ ∥A − B∥1 ,
 A−B
 1 1
 A B
+−
 ≤
 + B
-−
 −
 p
 q 1
 p
-p q
+p
+q
 1
 
 
@@ -1954,7 +1987,9 @@ identities are verified without floating-point arithmetic in Lean 4.36.0 and Sym
 (20260810) random 3D polygon test provides supplementary stress-testing only and does not
 replace Theorem 8.3 or Theorem 8.1.
 
-References
+18
+
+References
 [1] S. Becker, N. Datta, and R. Salzmann. Quantum Zeno effect for open quantum systems.
 Annales Henri Poincaré, 22:3795–3840, 2021.
 [2] D. Burgarth, P. Facchi, V. Giovannetti, H. Nakazato, S. Pascazio, and K. Yuasa.
@@ -1965,9 +2000,7 @@ frequent projective measurements. Physical Review A, 94(1):012118, 2016.
 [4] L. Eriksson. The Heisenberg cut as a resource boundary: An operational outlook from
 coherence maintenance costs. AIRR.SCIENCE, Record ARR-2025-1Q29S482V08T1VV0,
 https://airr.science/papers/ARR-2025-1Q29S482V08T1VV0/, 2025.
-18
-
-[5] L. Eriksson. The exact four-level inverse commutator cost: Horn–Littlewood–Richardson
+[5] L. Eriksson. The exact four-level inverse commutator cost: Horn–Littlewood–Richardson
 facets, rank transitions, and sharp loop synthesis. AIRR.SCIENCE, Record ARR-20263M1EEG1T689ADSMW, https://airr.science/papers/ARR-2026-3M1EEG1T689AD
 SMW/, 2026.
 [6] L. Eriksson. Matrix isoperimetry and diffusion from forgotten order in block–Zeno
