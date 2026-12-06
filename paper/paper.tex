@@ -1,0 +1,802 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in,left=1.18in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Inv}{\operatorname{Inv}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Area}{\operatorname{Area}}
+
+\title{\textbf{Operational Curvature of the Heisenberg Cut}\\[4pt]
+\large Exact Diamond Readout, a Discrete Stokes Law, and Sharp Action Bounds\\
+for Dissipative Zeno Holonomy}
+
+\author{Lluis Eriksson\\[2pt]
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{6 December 2026 \quad (Version 2; AIRR Record \texttt{ARR-2026-0FF03PQCTD89KBTM})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The order of short unitary operations is normally a microscopic detail. We show that a fixed degenerate nonselective measurement turns operation order into an operational curvature with an exact macroscopic readout. Let $\cE(X) = \sum_{a=1}^r P_a X P_a$ be the conditional expectation onto the finite-dimensional block matrix algebra $\cA = \bigoplus_{a=1}^r \cB(\cH_a)$, and let $W_\sigma(\tau)$ be an ordered word of short Hamiltonian kicks $e^{-i\tau\ad_{H_j}}$, each followed by $\cE$, in order $\sigma$. For any $\sigma, \pi \in S_m$, we prove the discrete non-Abelian Stokes law
+\[
+W_\sigma(\tau) - W_\pi(\tau) = -i\tau^2 \ad_{F_{\sigma,\pi}}\cE + R_{\sigma,\pi}(\tau), \qquad
+\|R_{\sigma,\pi}(\tau)\|_\diamond \le \tfrac{8}{3} S_{\mathrm{full}}^3 |\tau|^3,
+\]
+where $S_{\mathrm{full}} = \sum_{j=1}^m \|H_j\|$ and $F_{\sigma,\pi} = \sum_{(j,k)\in\Inv(\sigma,\pi)} i[h_j, h_k]$ ($h_j = \cE(H_j)$) is the exact cocycle inversion flux. Its diamond-norm coefficient is evaluated exactly without ancillas:
+\[
+\lim_{\tau \to 0} \tau^{-2}\|W_\sigma(\tau) - W_\pi(\tau)\|_\diamond
+= \|{-i\ad_{F_{\sigma,\pi}}\cE}\|_\diamond = \osc_\cA(F_{\sigma,\pi}),
+\]
+the largest block spectral diameter of $F_{\sigma,\pi}$, attained on an explicit ancilla-free pure state and fixing the optimal single-use Helstrom discrimination rate. Under first-order balance ($\sum_{j=1}^m h_j \in \cZ(\cA)$, equivalently $\sum_{j=1}^m \ad_{h_j}|_\cA = 0$), we give a self-contained proof that for every $t \ge 0$ and $n \ge 1$, $W_\sigma(\sqrt{t/n})^n \to e^{t\cL_\sigma}\cE$ in diamond norm at explicit rate $O(n^{-1/2})$; all permutations share a common self-adjoint GKLS leakage dissipator while $H_{\mathrm{geo}}^\sigma - H_{\mathrm{geo}}^\pi = F_{\sigma,\pi}$, yielding distinct diffusive quantum Markov semigroups whenever $F_{\sigma,\pi} \notin \cZ(\cA)$. We characterize contextual invisibility, the rank-one classical boundary, sharp $1/\eta$ postselection amplification, and block-traceless universality via balanced three-kick loops $(2h, g, -2h-g)$. For a balanced $m$-kick loop ($m \ge 3$) on a single qubit block (block-scalar parts removed), with retained $L^1$ action $S_{\mathrm{ret}} = \sum_j \|h_j^{\mathrm{tl}}\|$, quadratic action $E_2 = \sum_j \|h_j^{\mathrm{tl}}\|^2$, and curvature $\kappa = \osc_\cA(H_{\mathrm{geo}})$, we give a complete proof---explicitly closing non-simple and self-intersecting projections---of both the sharp $L^1$ law $\kappa \le S_{\mathrm{ret}}^2/[m\tan(\pi/m)]$ and the sharp $L^2$ discrete Wirtinger law $\kappa \le E_2/\tan(\pi/m)$, both attained precisely by planar regular $m$-gons. An explicit four-kick integer-Pauli architecture simultaneously saturates both laws ($S_{\mathrm{ret}} = E_2 = \kappa = 4$), realizes $H_{\mathrm{geo}} = 2Y \oplus 2Y$, and supports primitive dissipation with exact half-Gram spectrum $\{0, 4^6, 8\}$ and gap $4$. The finite algebraic, combinatorial Stokes, universality, pure-state witness, $m\in\{3,4\}$ isoperimetric/Wirtinger sum-of-squares, postselection, and Section~9 architecture layers are machine-checked in standalone zero-Mathlib Lean~4.36.0 (30 declarations, zero \texttt{sorry}, zero warnings, zero custom axioms), complemented by an AST-audited zero-float SymPy verifier and a separated numerical campaign at \url{https://github.com/lluiseriksson/operational-curvature-heisenberg-cut-v2} (\texttt{v1.0.0}) and \url{https://airr.science/papers/ARR-2026-0FF03PQCTD89KBTM/}.
+\end{abstract}
+
+\section{Question, main advance, and scope}
+\label{sec:intro}
+
+The quantum Zeno effect restricts unitary evolution through frequent observations~\cite{MisraSudarshan1977,FacchiPascazio2008}. Modern analyses extend this mechanism to open-system product limits~\cite{BeckerDattaSalzmann2021}, quasi-Zeno transitions~\cite{ElliottVedral2016}, and non-Abelian holonomies generated by transporting a measurement subspace along a loop~\cite{BurgarthEtAl2013,LankaBrun2025}. A \emph{fixed} degenerate nonselective measurement exposes a complementary structural resource: it erases coherence between distinct record blocks while preserving a full noncommutative matrix algebra inside each block. That retained internal algebra can record the physical ordering of short Hamiltonian kicks.
+
+This paper resolves a precise operational question in finite dimensions. Suppose two laboratories share the same finite family of Hermitian Hamiltonians $\{H_1,\dots,H_m\}$ and the same fixed degenerate record pinching $\cE$, but apply the kicks in two different permutations $\sigma, \pi \in S_m$. What is the leading completely bounded signature of the ordering, when does it survive a many-cycle diffusive Zeno limit, and what is the minimum physical action required to synthesize a prescribed curvature?
+
+The answer forms a five-step operational chain:
+\begin{multline*}
+\text{inversion surface} \longrightarrow \text{block curvature} \longrightarrow \text{diamond distinguishability}\\
+\longrightarrow \text{dissipative holonomy} \longrightarrow \text{optimal action}.
+\end{multline*}
+\begin{enumerate}
+\item \emph{Discrete non-Abelian Stokes law (Section~\ref{sec:stokes}).} Pairwise inversions between $\sigma$ and $\pi$ generate an exact Hermitian block flux $F_{\sigma,\pi} \in \cA$ satisfying antisymmetry, cocycle additivity, and an explicit dimension-free $O(|\tau|^3)$ diamond-norm remainder bound in terms of the full spectral action $S_{\mathrm{full}} = \sum_{j=1}^m \|H_j\|$.
+\item \emph{Exact ancilla-free diamond readout (Section~\ref{sec:diamond}).} The leading diamond-norm coefficient of $W_\sigma(\tau) - W_\pi(\tau)$ equals the largest block spectral diameter $\osc_\cA(F_{\sigma,\pi})$ exactly, and is saturated by an explicit ancilla-free pure state, thereby fixing the optimal single-use Helstrom discrimination probability.
+\item \emph{Self-contained diffusive Zeno holonomy (Section~\ref{sec:zeno}).} Under first-order balance on $\cA$, the diffusive product $W_\sigma(\sqrt{t/n})^n$ converges at explicit rate $O(n^{-1/2})$ for all $t \ge 0$ to $e^{t\cL_\sigma}\cE$, where all permutations share a common self-adjoint GKLS leakage dissipator while their geometric Hamiltonians differ exactly by $F_{\sigma,\pi}$. We give a complete self-contained proof of the full-space GKLS extension, diamond-norm generator bound, and commutant primitivity criterion.
+\item \emph{Context, postselection, and universality (Sections~\ref{sec:context}--\ref{sec:universality}).} We characterize contextual invisibility under pre- and postprocessing, prove the sharp $1/\eta$ postselection amplification bound, show that rank-one measurements are strictly flat, and prove that every block-traceless retained Hamiltonian is generated by a balanced three-kick loop $(2h,g,-2h-g)$.
+\item \emph{Sharp qubit action laws and primitive realization (Sections~\ref{sec:action}--\ref{sec:arch}).} In a two-dimensional block, balanced traceless kicks form the edges of a closed polygon in $\mathbb{R}^3$ whose oriented area vector $A$ yields $H_{\mathrm{geo}} = -2 A \cdot \sigma$ and $\kappa = 4|A|$. We give a self-contained proof---explicitly closing non-simple and self-intersecting planar projections via crossing-splitting induction, convex hull contraction, ellipse equilaterality, and discrete Fourier analysis---of both the sharp $L^1$ action law $\kappa \le S_{\mathrm{ret}}^2/[m\tan(\pi/m)]$ (Theorem~\ref{thm:l1-action}) and the sharp $L^2$ discrete Wirtinger law $\kappa \le E_2/\tan(\pi/m)$ (Theorem~\ref{thm:l2-action}), saturated simultaneously by an explicit four-kick integer-Pauli primitive-dissipation architecture.
+\end{enumerate}
+
+All theorems are finite dimensional. Individual ingredients---Taylor expansions, spectral-diameter commutator norms, GKLS dissipators~\cite{Evans1977,Spohn1977}, Schur--Horn zero-diagonalization~\cite{HornJohnson2013}, discrete Wirtinger inequalities~\cite{FanTausskyTodd1955}, and polygonal isoperimetry~\cite{FejesToth1964}---are classical. The contribution is their exact operational synthesis, the complete self-contained proofs with explicit dimension-free constants, the $L^1$/$L^2$ qubit resource bounds, and the machine-checked formalization. Contextual links to the wider operational Heisenberg-cut programme~\cite{Eriksson2025CutResource} and subsequent higher-rank matrix-isoperimetry studies ($d \ge 3$)~\cite{Eriksson2026ForgottenOrder,Eriksson2026MatrixIsoperimetry,Eriksson2026FourLevelCost} are noted explicitly without relying on any external unpublished proofs.
+
+\paragraph{Revision summary (v2 over v1).}
+Relative to v1 of \texttt{ARR-2026-0FF03PQCTD89KBTM}, this v2 manuscript: (i) makes Section~\ref{sec:zeno} completely self-contained, removing reliance on unavailable manuscripts and adding the explicit full-space GKLS generator bound and fixed-point primitivity criterion (Proposition~\ref{prop:primitivity}); (ii) closes the non-simple/self-intersecting projection gap in Theorem~\ref{thm:l1-action} with a complete crossing-splitting and discrete Fourier proof, and adds the sharp $L^2$ discrete Wirtinger bound (Theorem~\ref{thm:l2-action}); (iii) proves Lemma~\ref{lem:diamond-ad} directly via an ancilla-free Hermitian pure state; (iv) resolves all notation ambiguities ($A_j = \ad_{h_j}|_\cA$, $S_{\mathrm{full}}$ vs.\ $S_{\mathrm{ret}}$ vs.\ $E_2$, $t \ge 0$, balanced three-kick triple $(2h,g,-2h-g)$, block-sum notation $4Y \oplus 4Y$, explicit diamond-norm y-axes); and (v) adds a standalone zero-Mathlib Lean~4.36.0 formalization (30 audited declarations), an AST-audited zero-float SymPy verifier, and a separated deterministic numerical campaign in a public MIT repository.
+
+\section{Fixed records, norms, and ordered words}
+\label{sec:setup}
+
+Let $\cH = \bigoplus_{a=1}^r \cH_a$ be a finite-dimensional complex Hilbert space ($d = \dim\cH < \infty$) decomposed into pairwise orthogonal nonzero record subspaces $\cH_a$ ($d_a = \dim\cH_a \ge 1$) with orthogonal projections $P_a$. Define the retained block matrix algebra, its center, and the nonselective block pinching by
+\begin{equation}
+\cA := \bigoplus_{a=1}^r \cB(\cH_a), \qquad
+\cZ(\cA) := \bigoplus_{a=1}^r \mathbb{C} P_a, \qquad
+\cE(X) := \sum_{a=1}^r P_a X P_a.
+\label{eq:pinching}
+\end{equation}
+Then $\cE : \cB(\cH) \to \cB(\cH)$ is a completely positive, trace-preserving (CPTP), unital idempotent conditional expectation onto $\cA$ ($\cE^2 = \cE$, $\cE(I) = I$, $\cE(AXB) = A\cE(X)B$ for $A,B\in\cA$).
+
+We fix explicit operator and superoperator norms throughout:
+\begin{itemize}
+\item $\|X\| := \sup_{\|v\|_2=1} \|Xv\|_2 = \sigma_{\max}(X)$ is the operator (spectral) norm on $\cB(\cH)$;
+\item $\|X\|_1 := \Tr\sqrt{X^* X}$ is the trace norm, and $\langle X, Y \rangle_{\mathrm{HS}} := \Tr(X^* Y)$ with $\|X\|_{\mathrm{HS}} = \sqrt{\Tr(X^* X)}$ is the Hilbert--Schmidt inner product;
+\item $\|\Phi\|_\diamond := \sup \{ \|(\Phi \otimes \id_d)(X)\|_1 : X \in \cB(\cH \otimes \mathbb{C}^d),\ \|X\|_1 \le 1 \}$ is the completely bounded trace (diamond) norm~\cite{Watrous2018}.
+\end{itemize}
+Every CPTP map $\Phi$ satisfies $\|\Phi\|_\diamond = 1$, and for any Hermitian $H$, $\|\ad_H\|_\diamond \le 2\|H\|$ where $\ad_H(X) := [H, X] = HX - XH$.
+
+Let $H_1,\dots,H_m \in \cB(\cH)$ be Hermitian Hamiltonians. For $\tau \in \mathbb{R}$, set
+\begin{equation}
+\cU_{j,\tau}(X) := e^{-i\tau H_j} X e^{i\tau H_j} = e^{-i\tau \ad_{H_j}}(X), \qquad
+h_j := \cE(H_j) \in \cA, \qquad
+V_j := (\id - \cE)(H_j).
+\label{eq:kick-decomp}
+\end{equation}
+Restricting the retained derivation strictly to the algebra $\cA$, define
+\begin{equation}
+A_j := \ad_{h_j}\big|_\cA : \cA \to \cA,
+\label{eq:Aj-def}
+\end{equation}
+so that on all of $\cB(\cH)$ one has $A_j \cE = \ad_{h_j}\cE = \cE\ad_{H_j}\cE$. Because the commutant of $\cA$ inside $\cA$ is precisely $\cZ(\cA)$, the first-order balance condition satisfies the exact equivalence
+\begin{equation}
+\sum_{j=1}^m A_j = 0 \text{ on } \cA \iff \sum_{j=1}^m h_j \in \cZ(\cA).
+\label{eq:balance-equiv}
+\end{equation}
+We distinguish three action quantities cleanly:
+\begin{align}
+S_{\mathrm{full}} &:= \sum_{j=1}^m \|H_j\|, \label{eq:Sfull}\\
+S_{\mathrm{ret}}  &:= \sum_{j=1}^m \|h_j^{\mathrm{tl}}\|, \qquad
+E_2 := \sum_{j=1}^m \|h_j^{\mathrm{tl}}\|^2, \label{eq:Sret}
+\end{align}
+where $h_j^{\mathrm{tl}} := h_j - \sum_{a=1}^r \frac{\Tr(P_a h_j)}{d_a} P_a \in \cA$ denotes the block-traceless part of $h_j$.
+
+For a permutation $\sigma = (\sigma_1,\dots,\sigma_m) \in S_m$, with kick $\sigma_1$ applied first and $\sigma_m$ applied last, define the ordered pinched word
+\begin{equation}
+W_\sigma(\tau) := \cE\,\cU_{\sigma_m,\tau}\,\cE \cdots \cE\,\cU_{\sigma_1,\tau}\,\cE.
+\label{eq:word}
+\end{equation}
+For any Hermitian $F \in \cA$, write $F_a := P_a F P_a$ (viewed as a Hermitian operator on $\cH_a$) and define the block oscillation (largest block spectral diameter)
+\begin{equation}
+\osc_\cA(F) := \max_{1 \le a \le r} \bigl(\lambda_{\max}(F_a) - \lambda_{\min}(F_a)\bigr).
+\label{eq:osc}
+\end{equation}
+Clearly $\osc_\cA(F) \ge 0$, with $\osc_\cA(F) = 0$ if and only if $F \in \cZ(\cA)$.
+
+For two permutations $\sigma, \pi \in S_m$, let $\Inv(\sigma,\pi)$ be the set of ordered pairs $(j,k)$ ($j \ne k$) such that $j$ precedes $k$ in $\sigma$ while $k$ precedes $j$ in $\pi$. Define the \emph{inversion flux}
+\begin{equation}
+F_{\sigma,\pi} := \sum_{(j,k)\in\Inv(\sigma,\pi)} i[h_j, h_k].
+\label{eq:flux}
+\end{equation}
+Because $h_j, h_k \in \cA$ are Hermitian, $i[h_j,h_k]$ is Hermitian and block-traceless in $\cA$; hence $F_{\sigma,\pi} \in \cA$ is Hermitian and traceless in every record block.
+
+\section{A discrete non-Abelian Stokes law}
+\label{sec:stokes}
+
+\begin{theorem}[Permutation curvature and discrete Stokes law]
+\label{thm:stokes}
+Let $S_{\mathrm{full}} = \sum_{j=1}^m \|H_j\|$. For every pair of permutations $\sigma, \pi \in S_m$ and all $\tau \in \mathbb{R}$,
+\begin{equation}
+W_\sigma(\tau) - W_\pi(\tau) = -i\tau^2 \ad_{F_{\sigma,\pi}}\cE + R_{\sigma,\pi}(\tau),
+\label{eq:stokes}
+\end{equation}
+with the dimension-free diamond-norm remainder bound
+\begin{equation}
+\|R_{\sigma,\pi}(\tau)\|_\diamond \le \frac{8}{3} S_{\mathrm{full}}^3 |\tau|^3.
+\label{eq:stokes-rem}
+\end{equation}
+Moreover, $F_{\sigma,\pi} = -F_{\pi,\sigma}$, and for every triple $\sigma,\pi,\rho \in S_m$ the exact cocycle identity
+\begin{equation}
+F_{\sigma,\pi} + F_{\pi,\rho} = F_{\sigma,\rho}
+\label{eq:cocycle}
+\end{equation}
+holds both for the canonical representatives~\eqref{eq:flux} and modulo $\cZ(\cA)$.
+\end{theorem}
+
+\begin{proof}
+Let $D_j := \ad_{H_j}$ on $\cB(\cH)$ and $T_j(\tau) := \cE e^{-i\tau D_j}\cE$. Differentiating $W_\sigma(\tau)$ with respect to $\tau$ gives a smooth map $\tau \mapsto W_\sigma(\tau)$ whose derivatives at $\tau = 0$ are
+\begin{align*}
+W_\sigma(0) &= \cE, \qquad
+W_\sigma'(0) = -i\sum_{j=1}^m A_j \cE,\\
+W_\sigma''(0) &= -\sum_{j=1}^m \cE D_j^2 \cE - 2\sum_{1 \le r < s \le m} A_{\sigma_s} A_{\sigma_r}\cE,
+\end{align*}
+as verified explicitly in Appendix~\ref{app:word-algebra}. Every single-label term is independent of the permutation $\sigma$. When comparing $\sigma$ and $\pi$, unordered pairs $\{j,k\}$ appearing in the same relative order cancel identically, while each pair $(j,k)\in\Inv(\sigma,\pi)$ ($j$ before $k$ in $\sigma$, $k$ before $j$ in $\pi$) contributes to the $\tau^2$ coefficient of $W_\sigma(\tau) - W_\pi(\tau)$:
+\[
+-A_k A_j + A_j A_k = [A_j, A_k] = \ad_{[h_j, h_k]}\big|_\cA = -i\ad_{i[h_j, h_k]}\big|_\cA,
+\]
+by the Jacobi identity $[A_j, A_k](X) = [h_j,[h_k,X]] - [h_k,[h_j,X]] = [[h_j,h_k], X]$. Summing over $(j,k)\in\Inv(\sigma,\pi)$ gives the quadratic term $-i\tau^2 \ad_{F_{\sigma,\pi}}\cE$.
+
+For the remainder~\eqref{eq:stokes-rem}, Taylor's integral formula at order $2$ yields
+\[
+W_\sigma(\tau) = W_\sigma(0) + \tau W_\sigma'(0) + \frac{\tau^2}{2} W_\sigma''(0) + \frac{1}{2}\int_0^\tau (\tau - u)^2 W_\sigma^{(3)}(u)\,du.
+\]
+By the product rule, $W_\sigma^{(3)}(u)$ is a sum of $m^3$ terms, each obtained by choosing indices $(j_1,j_2,j_3) \in \{1,\dots,m\}^3$ and inserting $-i D_{j_1}, -i D_{j_2}, -i D_{j_3}$ into the ordered product of unitary channels $\cU_{\sigma_q, u}$ and pinchings $\cE$. Since $\|\cU_{\sigma_q, u}\|_\diamond = \|\cE\|_\diamond = 1$, submultiplicativity of the diamond norm gives $\|W_\sigma^{(3)}(u)\|_\diamond \le \sum_{j_1,j_2,j_3} \|D_{j_1}\|_\diamond \|D_{j_2}\|_\diamond \|D_{j_3}\|_\diamond \le \bigl(\sum_{j=1}^m 2\|H_j\|\bigr)^3 = 8 S_{\mathrm{full}}^3$. Integrating $\frac{1}{2}\int_0^{|\tau|} (|\tau|-u)^2\,du = \frac{1}{6}|\tau|^3$ gives $\|R_\sigma(\tau)\|_\diamond \le \frac{4}{3} S_{\mathrm{full}}^3 |\tau|^3$ for a single word. Subtracting $W_\sigma(\tau)$ and $W_\pi(\tau)$ yields $\|R_{\sigma,\pi}(\tau)\|_\diamond \le \frac{8}{3} S_{\mathrm{full}}^3 |\tau|^3$.
+
+Antisymmetry $F_{\sigma,\pi} = -F_{\pi,\sigma}$ follows immediately from $(j,k) \in \Inv(\sigma,\pi) \iff (k,j) \in \Inv(\pi,\sigma)$ and $i[h_k,h_j] = -i[h_j,h_k]$. For exact cocycle additivity~\eqref{eq:cocycle}, let $\operatorname{pos}_\sigma(j) \in \{1,\dots,m\}$ be the position of $j$ in $\sigma$, and define $\chi_\sigma(j,k) := +1$ if $\operatorname{pos}_\sigma(j) < \operatorname{pos}_\sigma(k)$ and $-1$ if $\operatorname{pos}_\sigma(j) > \operatorname{pos}_\sigma(k)$. Then for every unordered pair $\{j,k\}$,
+\begin{equation}
+\frac{1}{2}\bigl(\chi_\sigma(j,k) - \chi_\pi(j,k)\bigr) =
+\begin{cases}
++1, & (j,k) \in \Inv(\sigma,\pi),\\
+-1, & (k,j) \in \Inv(\sigma,\pi),\\
+0,  & \text{otherwise},
+\end{cases}
+\label{eq:pair-factor}
+\end{equation}
+so $F_{\sigma,\pi} = \frac{1}{2}\sum_{j < k} \bigl(\chi_\sigma(j,k) - \chi_\pi(j,k)\bigr) i[h_j, h_k]$. Adding $\sigma \to \pi$ and $\pi \to \rho$ telescopes $\chi_\pi(j,k)$ out identically term by term, proving $F_{\sigma,\pi} + F_{\pi,\rho} = F_{\sigma,\rho}$.
+\end{proof}
+
+Equation~\eqref{eq:stokes} is a discrete non-Abelian Stokes law: adjacent transpositions form elementary plaquettes in the Cayley graph of $S_m$, any decomposition of $\pi^{-1}\sigma$ into adjacent swaps traces a discrete surface bounding the two words, and $F_{\sigma,\pi}$ is the exact path-independent surface flux.
+
+\begin{corollary}[Adjacent swap and flatness criterion]
+\label{cor:adjacent}
+If $\sigma$ and $\pi$ differ only by swapping adjacent kicks $j$ (first in $\sigma$) and $k$ (second in $\sigma$), then $F_{\sigma,\pi} = i[h_j, h_k]$. Consequently, second-order order sensitivity vanishes for all pairs of permutations if and only if $[h_j, h_k] \in \cZ(\cA)$ for all $j,k$---which, because every block commutator is traceless, holds if and only if $[h_j, h_k] = 0$ for all $j,k$.
+\end{corollary}
+
+\begin{proof}
+The first claim is~\eqref{eq:flux} for $\Inv(\sigma,\pi) = \{(j,k)\}$. A block-traceless matrix in $\cZ(\cA)$ has scalar trace $d_a z_a = 0$ in each block $a$, hence $z_a = 0$, so $[h_j,h_k] \in \cZ(\cA) \iff [h_j,h_k] = 0$.
+\end{proof}
+
+\section{Exact ancilla-free diamond readout}
+\label{sec:diamond}
+
+To make Theorem~\ref{thm:stokes} operational, we evaluate the completely bounded trace norm of the leading derivation map $-i\ad_F \cE$ exactly and show that no ancilla is needed even when restricted to pure quantum states.
+
+\begin{lemma}[Exact diamond norm and pure-state saturation]
+\label{lem:diamond-ad}
+For every Hermitian $F \in \cA$,
+\begin{equation}
+\|{-i\ad_F \cE}\|_\diamond = \max_{\rho \in \mathcal{D}(\cH)} \|{-i[F, \cE(\rho)]}\|_1 = \osc_\cA(F),
+\label{eq:lemma-diamond}
+\end{equation}
+where $\mathcal{D}(\cH)$ is the set of density operators on $\cH$. In particular, the diamond norm is attained without ancillas by an explicit pure state $\rho = |\psi\rangle\langle\psi| \in \cA$.
+\end{lemma}
+
+\begin{proof}
+For each block $a \in \{1,\dots,r\}$, let $\lambda_{\max}(F_a)$ and $\lambda_{\min}(F_a)$ be the extreme eigenvalues of $F_a = P_a F P_a$ on $\cH_a$, and set the midpoint scalar $z_a := \frac{1}{2}\bigl(\lambda_{\max}(F_a) + \lambda_{\min}(F_a)\bigr)$ and block-central operator $Z := \sum_{a=1}^r z_a P_a \in \cZ(\cA)$. Because $Z$ commutes with every element of $\cA$, $\ad_F \cE = \ad_{F-Z} \cE$. Moreover,
+\[
+\|F - Z\| = \max_{1 \le a \le r} \|F_a - z_a P_a\| = \frac{1}{2}\max_{1 \le a \le r}\bigl(\lambda_{\max}(F_a) - \lambda_{\min}(F_a)\bigr) = \frac{1}{2}\osc_\cA(F).
+\]
+Using submultiplicativity of the diamond norm and $\|\cE\|_\diamond = 1$,
+\[
+\|{-i\ad_F \cE}\|_\diamond = \|\ad_{F-Z}\cE\|_\diamond \le \|\ad_{F-Z}\|_\diamond \|\cE\|_\diamond \le 2\|F - Z\| = \osc_\cA(F).
+\]
+For the matching pure-state lower bound, if $\osc_\cA(F) = 0$ both sides vanish. Otherwise choose a maximizing block $a^*$ with $\lambda_+ := \lambda_{\max}(F_{a^*}) > \lambda_- := \lambda_{\min}(F_{a^*})$, and let $|u_+\rangle, |u_-\rangle \in \cH_{a^*}$ be orthonormal eigenvectors of $F_{a^*}$ for $\lambda_+$ and $\lambda_-$. Define the pure state $|\psi\rangle := \frac{1}{\sqrt{2}}(|u_+\rangle + |u_-\rangle) \in \cH_{a^*}$ and $\rho := |\psi\rangle\langle\psi|$. Then $\rho \in \mathcal{D}(\cH)$, $\cE(\rho) = \rho$, and direct calculation yields
+\[
+-i[F, \rho] = \frac{\lambda_+ - \lambda_-}{2}\bigl(-i|u_+\rangle\langle u_-| + i|u_-\rangle\langle u_+|\bigr).
+\]
+In the two-dimensional subspace $\operatorname{span}\{|u_+\rangle, |u_-\rangle\}$, the operator $-i|u_+\rangle\langle u_-| + i|u_-\rangle\langle u_+|$ is the Pauli matrix $Y$ with eigenvalues $\pm 1$ (and vanishes on the orthogonal complement). Hence its singular values are both $\frac{1}{2}(\lambda_+ - \lambda_-)$, so
+\[
+\|{-i\ad_F\cE}(\rho)\|_1 = \|{-i[F,\rho]}\|_1 = \frac{\lambda_+ - \lambda_-}{2} + \frac{\lambda_+ - \lambda_-}{2} = \lambda_+ - \lambda_- = \osc_\cA(F).
+\]
+Since $\max_{\rho \in \mathcal{D}(\cH)} \|\Phi(\rho)\|_1 \le \|\Phi\|_\diamond$, both equalities in~\eqref{eq:lemma-diamond} hold.
+\end{proof}
+
+\begin{theorem}[Operational curvature coefficient and Helstrom readout]
+\label{thm:diamond-readout}
+For any two permutations $\sigma, \pi \in S_m$,
+\begin{equation}
+\lim_{\tau \to 0} \frac{\|W_\sigma(\tau) - W_\pi(\tau)\|_\diamond}{\tau^2} = \osc_\cA(F_{\sigma,\pi}).
+\label{eq:diamond-limit}
+\end{equation}
+With equal prior probabilities, the optimal single-use channel-discrimination success probability between $W_\sigma(\tau)$ and $W_\pi(\tau)$ satisfies
+\begin{equation}
+p_{\mathrm{succ}}(\tau) = \frac{1}{2} + \frac{\tau^2}{4}\osc_\cA(F_{\sigma,\pi}) + O(|\tau|^3),
+\label{eq:helstrom}
+\end{equation}
+and the leading advantage $\frac{\tau^2}{4}\osc_\cA(F_{\sigma,\pi})$ is already attained without ancillas by preparing the pure state $|\psi\rangle = \frac{1}{\sqrt{2}}(|u_+\rangle + |u_-\rangle)$ of Lemma~\ref{lem:diamond-ad}. Consequently, ordering curvature is operationally invisible at second order if and only if $F_{\sigma,\pi} \in \cZ(\cA)$ (equivalently $F_{\sigma,\pi} = 0$, since $F_{\sigma,\pi}$ is block-traceless).
+\end{theorem}
+
+\begin{proof}
+Divide~\eqref{eq:stokes} by $\tau^2$, apply~\eqref{eq:stokes-rem} to let $\tau \to 0$, and invoke Lemma~\ref{lem:diamond-ad}. By the channel Helstrom theorem~\cite{Helstrom1976,Watrous2018}, $p_{\mathrm{succ}}(\tau) = \frac{1}{2} + \frac{1}{4}\|W_\sigma(\tau) - W_\pi(\tau)\|_\diamond$, while on the ancilla-free probe $\rho = |\psi\rangle\langle\psi|$ of Lemma~\ref{lem:diamond-ad},
+\[
+\frac{1}{2} + \frac{1}{4}\|W_\sigma(\tau)(\rho) - W_\pi(\tau)(\rho)\|_1
+= \frac{1}{2} + \frac{\tau^2}{4}\osc_\cA(F_{\sigma,\pi}) + O(|\tau|^3),
+\]
+matching the global ancilla-assisted upper bound through $O(\tau^2)$.
+\end{proof}
+
+\section{Balanced integration into dissipative Zeno holonomy}
+\label{sec:zeno}
+
+We now show in a completely self-contained way how local ordering curvature integrates at diffusive scaling $\tau = \sqrt{t/n}$ into distinct macroscopic quantum Markov semigroups with a shared irreversible leakage dissipator.
+
+Define the off-block leakage operators $C_j : \cA \to (\id - \cE)(\cB(\cH))$ and leakage Gramians $K_j : \cA \to \cA$ by
+\begin{equation}
+\begin{aligned}
+C_j(X) &:= (\id - \cE)\ad_{H_j}(X) = [V_j, X], \\
+K_j(X) &:= \cE \ad_{H_j}(\id - \cE)\ad_{H_j}(X) = \cE\bigl([V_j, [V_j, X]]\bigr),
+\end{aligned}
+\label{eq:leakage-K}
+\end{equation}
+for $X \in \cA$. Using the Hilbert--Schmidt inner product on $\cB(\cH)$ and the self-adjointness of $\cE$ and $\ad_{H_j}$, one checks directly that for all $X, Y \in \cA$,
+\begin{equation}
+\langle X, K_j(Y) \rangle_{\mathrm{HS}} = \langle C_j(X), C_j(Y) \rangle_{\mathrm{HS}} = \langle [V_j, X], [V_j, Y] \rangle_{\mathrm{HS}},
+\label{eq:K-gram}
+\end{equation}
+so $K_j = C_j^* C_j \succeq 0$ is self-adjoint and positive semidefinite on $(\cA, \langle\cdot,\cdot\rangle_{\mathrm{HS}})$.
+
+For an ordering $\sigma \in S_m$, define the geometric Hamiltonian $H_{\mathrm{geo}}^\sigma \in \cA$ and restricted generator $\cL_\sigma : \cA \to \cA$ by
+\begin{equation}
+H_{\mathrm{geo}}^\sigma := \frac{i}{2}\sum_{1 \le r < s \le m} [h_{\sigma_r}, h_{\sigma_s}] = -\frac{i}{2}\sum_{1 \le r < s \le m} [h_{\sigma_s}, h_{\sigma_r}], \qquad
+\cL_\sigma := -\frac{1}{2}\sum_{j=1}^m K_j - i\ad_{H_{\mathrm{geo}}^\sigma}\big|_\cA.
+\label{eq:Hgeo-L}
+\end{equation}
+To embed $\cL_\sigma$ into a standard GKLS generator on all of $\cB(\cH)$, define the off-block jump operators $J_{j,ba} := P_b H_j P_a$ ($a \ne b$) and the full-space superoperators
+\begin{equation}
+\widetilde{\cD}(X) := \sum_{j=1}^m \sum_{a \ne b} \left( J_{j,ba} X J_{j,ba}^* - \frac{1}{2}\bigl\{J_{j,ba}^* J_{j,ba}, X\bigr\} \right), \qquad
+\widetilde{\cL}_\sigma := \widetilde{\cD} - i\ad_{H_{\mathrm{geo}}^\sigma}.
+\label{eq:gkls-ext}
+\end{equation}
+
+\begin{lemma}[Full-space GKLS extension and generator bound]
+\label{lem:gkls-ext}
+The superoperator $\widetilde{\cL}_\sigma$ on $\cB(\cH)$ is in GKLS form, generates a CPTP quantum Markov semigroup $\{e^{t\widetilde{\cL}_\sigma}\}_{t \ge 0}$, leaves $\cA$ invariant ($\widetilde{\cL}_\sigma(\cA) \subseteq \cA$), satisfies $\widetilde{\cL}_\sigma \cE = \cE \widetilde{\cL}_\sigma \cE = \cL_\sigma \cE$, and obeys the explicit diamond-norm bound
+\begin{equation}
+\|\widetilde{\cL}_\sigma\|_\diamond \le g_\sigma := 2\sum_{j=1}^m \|\cE(V_j^2)\| + 2\|H_{\mathrm{geo}}^\sigma\| \le 2\sum_{j=1}^m \|H_j\|^2 + 2\|H_{\mathrm{geo}}^\sigma\|.
+\label{eq:g-bound}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $H_{\mathrm{geo}}^\sigma$ is Hermitian and $\widetilde{\cD}$ has standard Lindblad form~\eqref{eq:gkls-ext}, $\widetilde{\cL}_\sigma$ generates a CPTP semigroup on $\cB(\cH)$. For any $X = \sum_{c=1}^r P_c X P_c \in \cA$ and $a \ne b$:
+\[
+J_{j,ba} X J_{j,ba}^* = P_b H_j P_a X P_a H_j P_b \in \cB(\cH_b) \subseteq \cA, \qquad
+J_{j,ba}^* J_{j,ba} = P_a H_j P_b H_j P_a \in \cB(\cH_a) \subseteq \cA.
+\]
+Hence $\widetilde{\cD}(\cA) \subseteq \cA$. Moreover, because $V_j = \sum_{a \ne b} J_{j,ba}$, summing over $a \ne b$ gives $\sum_{a \ne b} J_{j,ba}^* J_{j,ba} = \cE(V_j^2)$ and $\sum_{a \ne b} J_{j,ba} X J_{j,ba}^* = \cE(V_j X V_j)$, so for $X \in \cA$:
+\[
+\widetilde{\cD}(X) = \sum_{j=1}^m \left(\cE(V_j X V_j) - \frac{1}{2}\bigl\{\cE(V_j^2), X\bigr\}\right) = -\frac{1}{2}\sum_{j=1}^m \cE\bigl([V_j, [V_j, X]]\bigr) = -\frac{1}{2}\sum_{j=1}^m K_j(X).
+\]
+Since $-i\ad_{H_{\mathrm{geo}}^\sigma}(\cA) \subseteq \cA$, we obtain $\widetilde{\cL}_\sigma(\cA) \subseteq \cA$ and $\widetilde{\cL}_\sigma \cE = \cE\widetilde{\cL}_\sigma \cE = \cL_\sigma \cE$.
+
+For~\eqref{eq:g-bound}, write $\widetilde{\cD}_j = \Phi_j - \Lambda_j$, where $\Phi_j(X) := \sum_{a \ne b} J_{j,ba} X J_{j,ba}^*$ is completely positive and $\Lambda_j(X) := \frac{1}{2}\{M_j, X\}$ with $M_j := \sum_{a \ne b} J_{j,ba}^* J_{j,ba} = \cE(V_j^2) \succeq 0$. For any CP map $\Phi_j$, its diamond norm equals $\|\Phi_j^*(I)\| = \|M_j\|$~\cite{Watrous2018}. For the anticommutator, $\|\Lambda_j\|_\diamond \le \frac{1}{2}(\|M_j\| + \|M_j\|) = \|M_j\|$. Hence $\|\widetilde{\cD}_j\|_\diamond \le 2\|M_j\| = 2\|\cE(V_j^2)\|$. Finally, since $P_a V_j^2 P_a = P_a H_j (I - P_a) H_j P_a \preceq P_a H_j^2 P_a \preceq \|H_j\|^2 P_a$, we have $\|\cE(V_j^2)\| \le \|H_j\|^2$. Adding $\|-i\ad_{H_{\mathrm{geo}}^\sigma}\|_\diamond \le 2\|H_{\mathrm{geo}}^\sigma\|$ proves~\eqref{eq:g-bound}.
+\end{proof}
+
+\begin{theorem}[Balanced integration and diffusive Zeno holonomy]
+\label{thm:zeno}
+Suppose the family $\{H_1,\dots,H_m\}$ is balanced on $\cA$, i.e., $\sum_{j=1}^m A_j = 0$ on $\cA$ (equivalently $\sum_{j=1}^m h_j \in \cZ(\cA)$). Then for every permutation $\sigma \in S_m$, every $t \ge 0$, and every integer $n \ge 1$,
+\begin{equation}
+\left\|W_\sigma\!\left(\sqrt{t/n}\right)^n - e^{t\cL_\sigma}\cE\right\|_\diamond
+\le \frac{4 S_{\mathrm{full}}^3 t^{3/2}}{3\sqrt{n}} + \frac{g_\sigma^2 t^2}{2n} e^{g_\sigma t / n},
+\label{eq:zeno-rate}
+\end{equation}
+where $S_{\mathrm{full}} = \sum_{j=1}^m \|H_j\|$ and $g_\sigma$ is given by~\eqref{eq:g-bound}. In particular, $W_\sigma(\sqrt{t/n})^n \to e^{t\cL_\sigma}\cE$ in diamond norm at rate $O(n^{-1/2})$. Moreover, for any two permutations $\sigma, \pi \in S_m$,
+\begin{equation}
+H_{\mathrm{geo}}^\sigma - H_{\mathrm{geo}}^\pi = F_{\sigma,\pi}, \qquad
+\cL_\sigma - \cL_\pi = -i\ad_{F_{\sigma,\pi}}\big|_\cA.
+\label{eq:Hgeo-diff}
+\end{equation}
+Consequently,
+\begin{equation}
+\lim_{t \downarrow 0} \frac{\|e^{t\cL_\sigma}\cE - e^{t\cL_\pi}\cE\|_\diamond}{t} = \osc_\cA(F_{\sigma,\pi}),
+\label{eq:semigroup-deriv}
+\end{equation}
+and for all $t \ge 0$,
+\begin{equation}
+\|e^{t\cL_\sigma}\cE - e^{t\cL_\pi}\cE\|_\diamond \le t\,\osc_\cA(F_{\sigma,\pi}).
+\label{eq:semigroup-duhamel}
+\end{equation}
+In particular, $e^{t\cL_\sigma}\cE$ and $e^{t\cL_\pi}\cE$ are distinct quantum Markov semigroups whenever $F_{\sigma,\pi} \notin \cZ(\cA)$ (equivalently $F_{\sigma,\pi} \ne 0$).
+\end{theorem}
+
+\begin{proof}
+Under balance $\sum_{j=1}^m A_j = 0$, expanding $0 = (\sum_j A_j)^2 = \sum_j A_j^2 + \sum_{s>r}(A_{\sigma_s} A_{\sigma_r} + A_{\sigma_r} A_{\sigma_s})$ in Appendix~\ref{app:word-algebra} gives
+\[
+\frac{1}{2}W_\sigma''(0) = -\frac{1}{2}\sum_{j=1}^m K_j\cE + \frac{1}{2}\sum_{r < s} [A_{\sigma_r}, A_{\sigma_s}]\cE = \cL_\sigma \cE.
+\]
+Hence the single-step remainder satisfies $\|W_\sigma(\tau) - (\cE + \tau^2 \cL_\sigma \cE)\|_\diamond \le \frac{4}{3} S_{\mathrm{full}}^3 |\tau|^3$ by the proof of Theorem~\ref{thm:stokes}. Put $s := t/n \ge 0$, $\tau := \sqrt{s}$, and $\mathcal{M}_s := e^{s\widetilde{\cL}_\sigma}\cE$. By Lemma~\ref{lem:gkls-ext}, $\widetilde{\cL}_\sigma^k \cE = \cE \widetilde{\cL}_\sigma^k \cE = \cL_\sigma^k \cE$ for all $k \ge 0$, so $\mathcal{M}_s = e^{s\cL_\sigma}\cE$ and $\mathcal{M}_s^n = (e^{s\widetilde{\cL}_\sigma}\cE)^n = e^{ns\widetilde{\cL}_\sigma}\cE = e^{t\cL_\sigma}\cE$. Power-series estimation with Lemma~\ref{lem:gkls-ext} gives
+\[
+\|\mathcal{M}_s - (\cE + s\cL_\sigma\cE)\|_\diamond
+= \left\|\sum_{k=2}^\infty \frac{s^k}{k!}\widetilde{\cL}_\sigma^k \cE\right\|_\diamond
+\le \sum_{k=2}^\infty \frac{s^k g_\sigma^k}{k!}
+\le \frac{1}{2} s^2 g_\sigma^2 e^{s g_\sigma}.
+\]
+Both $W_\sigma(\tau)$ and $\mathcal{M}_s$ are CPTP contractions ($\|\cdot\|_\diamond = 1$), so telescoping yields
+\[
+\|W_\sigma(\tau)^n - \mathcal{M}_s^n\|_\diamond
+\le \sum_{k=0}^{n-1} \|W_\sigma(\tau)\|_\diamond^k \|W_\sigma(\tau) - \mathcal{M}_s\|_\diamond \|\mathcal{M}_s\|_\diamond^{n-1-k}
+\le n\|W_\sigma(\tau) - \mathcal{M}_s\|_\diamond,
+\]
+and the triangle inequality around $\cE + s\cL_\sigma\cE$ gives~\eqref{eq:zeno-rate}.
+
+Equation~\eqref{eq:Hgeo-diff} follows immediately from~\eqref{eq:Hgeo-L} and~\eqref{eq:pair-factor}, since $H_{\mathrm{geo}}^\sigma = \frac{1}{2}\sum_{j<k} \chi_\sigma(j,k)\, i[h_j, h_k]$. Differentiability at $t = 0$ and Lemma~\ref{lem:diamond-ad} yield~\eqref{eq:semigroup-deriv}. Finally, Duhamel's formula on $\cB(\cH)$,
+\[
+e^{t\widetilde{\cL}_\sigma}\cE - e^{t\widetilde{\cL}_\pi}\cE = \int_0^t e^{(t-u)\widetilde{\cL}_\sigma} (-i\ad_{F_{\sigma,\pi}}\cE)\, e^{u\widetilde{\cL}_\pi}\cE\,du,
+\]
+together with CPTP contractivity $\|e^{s\widetilde{\cL}}\|_\diamond = 1$ and Lemma~\ref{lem:diamond-ad}, yields~\eqref{eq:semigroup-duhamel}.
+\end{proof}
+
+Full order reversal $\sigma^{\mathrm{rev}} = (\sigma_m,\dots,\sigma_1)$ sends $H_{\mathrm{geo}}^{\sigma^{\mathrm{rev}}} = -H_{\mathrm{geo}}^\sigma$ while leaving the leakage dissipator $-\frac{1}{2}\sum_j K_j$ invariant. We also record the self-contained fixed-point and primitivity criterion for the common leakage dissipator.
+
+\begin{proposition}[Fixed-point algebra and primitivity of the leakage dissipator]
+\label{prop:primitivity}
+Let $G := \frac{1}{2}\sum_{j=1}^m K_j = -\widetilde{\cD}|_\cA : \cA \to \cA$ be the half-Gram leakage operator. Then $G$ is self-adjoint and positive semidefinite on $(\cA, \langle\cdot,\cdot\rangle_{\mathrm{HS}})$ with $G(I) = 0$, and its kernel (the fixed-point algebra of $e^{t\widetilde{\cD}}|_{\cA}$) is
+\begin{equation}
+\ker G = \{X \in \cA : [V_j, X] = 0 \ \forall j\}
+= \Bigl\{ X = \bigoplus_{a=1}^r X_a \in \cA : J_{j,ba} X_a = X_b J_{j,ba} \ \forall j,\ \forall a \ne b \Bigr\}.
+\label{eq:fixed-alg}
+\end{equation}
+In particular, $\widetilde{\cD}|_\cA$ is primitive (unique invariant state $I/d$ in $\cA$) if and only if $\ker G = \mathbb{C} I$, in which case the dissipative spectral gap is the smallest positive eigenvalue $\lambda_2(G) > 0$.
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:K-gram}, $\langle X, G(X) \rangle_{\mathrm{HS}} = \frac{1}{2}\sum_{j=1}^m \|[V_j, X]\|_{\mathrm{HS}}^2 \ge 0$ for all $X \in \cA$, so $G \succeq 0$ and $G(X) = 0 \iff [V_j, X] = 0$ for every $j$. Projecting onto the $(b,a)$ block ($b \ne a$) gives $P_b[V_j, X]P_a = J_{j,ba} X_a - X_b J_{j,ba}$, proving~\eqref{eq:fixed-alg}. Because $G = G^*$ is unital and trace-preserving ($\Tr G(X) = 0$), $I/d$ is always an invariant state; primitivity on $\cA$ is equivalent to $\dim \ker G = 1$, i.e., $\ker G = \mathbb{C} I$ (cf.~\cite{Evans1977,Spohn1977}).
+\end{proof}
+
+\section{Context, cut transport, and postselection}
+\label{sec:context}
+
+Operational visibility depends on what states can be prepared before the cut and what measurements can be performed after it. Let $\cU : \cB(\cH_{\mathrm{in}}) \to \cB(\cH)$ be a common CPTP preprocessing channel and $\cT : \cB(\cH) \to \cB(\cH_{\mathrm{out}})$ be a common CPTP postprocessing channel. Define the \emph{contextual curvature}
+\begin{equation}
+\kappa_{\cT,\cU}(F) := \|\cT(-i\ad_F)\cE\cU\|_\diamond.
+\label{eq:ctx-curv}
+\end{equation}
+
+\begin{proposition}[Contextual Heisenberg criterion]
+\label{prop:context}
+The words $\cT W_\sigma(\tau)\cU$ and $\cT W_\pi(\tau)\cU$ are indistinguishable to second order in $\tau$ if and only if
+\begin{equation}
+\cT \ad_{F_{\sigma,\pi}} \cE \cU = 0,
+\label{eq:ctx-zero}
+\end{equation}
+equivalently, $\Tr[\cT^*(O)(-i[F_{\sigma,\pi}, \cE\cU(X)])] = 0$ for every accessible Heisenberg observable $O \in \cB(\cH_{\mathrm{out}})$ and every input $X \in \cB(\cH_{\mathrm{in}})$. When~\eqref{eq:ctx-zero} fails, an ancilla-assisted binary test witnesses the ordering with leading diamond coefficient $\kappa_{\cT,\cU}(F_{\sigma,\pi}) > 0$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:stokes} and contractivity of $\cT,\cU$, $\cT(W_\sigma(\tau)-W_\pi(\tau))\cU = \tau^2 \cT(-i\ad_{F_{\sigma,\pi}})\cE\cU + O_\diamond(|\tau|^3)$. Thus the $\tau^2$ coefficient vanishes in diamond norm if and only if $\cT\ad_{F_{\sigma,\pi}}\cE\cU = 0$, which by trace duality is equivalent to the Heisenberg pairing condition.
+\end{proof}
+
+Proposition~\ref{prop:context} separates structural curvature ($F_{\sigma,\pi} \notin \cZ(\cA)$) from contextual erasure ($\cT\ad_{F_{\sigma,\pi}}\cE\cU = 0$), providing the finite-dimensional equivalence criterion for transporting an operational Heisenberg cut through a circuit (cf.~\cite{Eriksson2025CutResource}).
+
+\begin{proposition}[Inverse-success amplification under postselection]
+\label{prop:postselection}
+Let $\cJ : \cB(\cH) \to \cB(\cH_{\mathrm{out}})$ be a completely positive trace-nonincreasing success branch, and let $\rho \in \mathcal{D}(\cH)$ be a tested input whose branch success probabilities satisfy $p := \Tr[\cJ(W_\sigma(\tau)(\rho))] \ge \eta > 0$ and $q := \Tr[\cJ(W_\pi(\tau)(\rho))] \ge \eta > 0$. Writing $\rho_\sigma^{\mathrm{suc}} := \cJ(W_\sigma(\tau)(\rho))/p$ and $\rho_\pi^{\mathrm{suc}} := \cJ(W_\pi(\tau)(\rho))/q$,
+\begin{equation}
+\frac{1}{2}\|\rho_\sigma^{\mathrm{suc}} - \rho_\pi^{\mathrm{suc}}\|_1
+\le \min\left\{1,\ \frac{\|\cJ(W_\sigma(\tau) - W_\pi(\tau))\|_\diamond}{\eta}\right\}.
+\label{eq:postselection}
+\end{equation}
+The scaling $1/\eta$ is sharp and cannot be replaced by any $\eta$-independent constant.
+\end{proposition}
+
+\begin{proof}
+Given in Appendix~\ref{app:postselection} together with the matching sharpness example.
+\end{proof}
+
+\section{Universality, the three-kick threshold, and the classical boundary}
+\label{sec:universality}
+
+\begin{theorem}[Curvature universality and three-kick minimality]
+\label{thm:universality}
+Let $F \in \cA$ be Hermitian and traceless in every block ($\Tr(P_a F) = 0$ for all $a$). Then there exist Hermitian $h, g \in \cA$ such that
+\begin{equation}
+F = i[h, g].
+\label{eq:comm-rep}
+\end{equation}
+Consequently, every retained Hamiltonian modulo $\cZ(\cA)$ is realized as $H_{\mathrm{geo}}$ by the balanced four-kick loop $(h, g, -h, -g)$ and also by the balanced three-kick loop $(2h, g, -2h - g)$. Every balanced two-kick loop has $H_{\mathrm{geo}} = 0$, so three kicks are minimal.
+\end{theorem}
+
+\begin{proof}
+Work blockwise on $\cH_a$ ($d_a = \dim\cH_a$). By the Schur--Horn theorem~\cite{HornJohnson2013}, a traceless Hermitian matrix $F_a$ is unitarily equivalent to a Hermitian matrix with zero diagonal; work in such a basis. Choose a real diagonal matrix $h_a = \diag(\lambda_1,\dots,\lambda_{d_a})$ with pairwise distinct entries, and define
+\[
+(g_a)_{jk} := \frac{-i (F_a)_{jk}}{\lambda_j - \lambda_k} \quad (j \ne k), \qquad (g_a)_{jj} := 0.
+\]
+Then $g_a^* = g_a$ and $(i[h_a, g_a])_{jk} = i(\lambda_j - \lambda_k)(g_a)_{jk} = (F_a)_{jk}$ for $j \ne k$, while the diagonal vanishes. Taking $h = \bigoplus_a h_a$ and $g = \bigoplus_a g_a$ proves~\eqref{eq:comm-rep}.
+
+Direct substitution into~\eqref{eq:Hgeo-L} verifies that:
+\begin{itemize}
+\item $(h, g, -h, -g)$ sums to $0$ and yields $H_{\mathrm{geo}} = \frac{i}{2}([h,g] + [h,-h] + [h,-g] + [g,-h] + [g,-g] + [-h,-g]) = i[h,g] = F$;
+\item $(2h, g, -2h - g)$ sums to $0$ and yields $H_{\mathrm{geo}} = \frac{i}{2}([2h, g] + [2h, -2h-g] + [g, -2h-g]) = \frac{i}{2}[2h, g] = i[h,g] = F$;
+\item any balanced two-kick loop satisfies $h_1 + h_2 = z \in \cZ(\cA)$, so $H_{\mathrm{geo}} = \frac{i}{2}[h_1, z - h_1] = 0$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{corollary}[Rank-one classical boundary]
+\label{cor:classical}
+If every record block is one-dimensional ($d_a = 1$ for all $a$), then $\cA = \cZ(\cA)$ is commutative, $F_{\sigma,\pi} = 0$, and $H_{\mathrm{geo}}^\sigma = 0$ for every word. The diffusive limit $e^{t\cL_\sigma}\cE$ can still induce classical record mixing through $\widetilde{\cD}$, but carries zero non-Abelian curvature.
+\end{corollary}
+
+\section{Sharp qubit action laws: \texorpdfstring{$L^1$}{L1} isoperimetry and \texorpdfstring{$L^2$}{L2} Wirtinger bounds}
+\label{sec:action}
+
+Fix a single two-dimensional record block ($\dim\cH_a = 2$). Removing block-scalar shifts $h_j^{\mathrm{tl}} := h_j - \frac{1}{2}\Tr(h_j)I$, expand each traceless retained kick in the Pauli basis $\sigma = (X, Y, Z)$:
+\begin{equation}
+h_j^{\mathrm{tl}} = v_j \cdot \sigma \quad (v_j \in \mathbb{R}^3), \qquad
+\sum_{j=1}^m v_j = 0, \qquad
+S_{\mathrm{ret}} = \sum_{j=1}^m \|h_j^{\mathrm{tl}}\| = \sum_{j=1}^m |v_j|, \qquad
+E_2 = \sum_{j=1}^m |v_j|^2.
+\label{eq:qubit-edges}
+\end{equation}
+Because $\sum_{j=1}^m v_j = 0$, the vectors $v_1,\dots,v_m$ are the ordered edges of a closed polygonal chain in $\mathbb{R}^3$ with vertices $q_0 = 0$, $q_k = \sum_{j=1}^k v_j$ ($q_m = q_0$). Define its oriented vector area
+\begin{equation}
+A := \frac{1}{2}\sum_{1 \le j < k \le m} v_j \times v_k = \frac{1}{2}\sum_{k=0}^{m-1} q_k \times q_{k+1}.
+\label{eq:vec-area}
+\end{equation}
+By the Pauli commutation identity $i[v \cdot \sigma, w \cdot \sigma] = -2(v \times w) \cdot \sigma$, summing~\eqref{eq:Hgeo-L} gives the exact holonomy--area correspondence
+\begin{equation}
+H_{\mathrm{geo}} = (-2 A) \cdot \sigma, \qquad
+\kappa := \osc_{\cB(\mathbb{C}^2)}(H_{\mathrm{geo}}) = 4|A|.
+\label{eq:qubit-hgeo}
+\end{equation}
+
+We now establish two sharp action--curvature laws: first the $L^2$ (quadratic-action) discrete Wirtinger law, whose proof holds directly in $\mathbb{R}^3$ for arbitrary (possibly non-simple) closed loops, and then the strictly tighter $L^1$ polygonal isoperimetric law with a complete, gap-free proof covering non-simple and self-intersecting planar projections.
+
+\begin{theorem}[Sharp $L^2$ quadratic action--curvature law]
+\label{thm:l2-action}
+Every balanced $m$-kick qubit loop ($m \ge 3$) satisfies
+\begin{equation}
+\kappa \le \frac{E_2}{\tan(\pi/m)},
+\label{eq:l2-bound}
+\end{equation}
+with equality for $E_2 > 0$ if and only if the edge vectors $(v_1,\dots,v_m)$ form a planar regular convex $m$-gon in some 2-plane of $\mathbb{R}^3$.
+\end{theorem}
+
+\begin{proof}
+If $A = 0$,~\eqref{eq:l2-bound} is trivial. Otherwise let $\hat n := A/|A| \in \mathbb{R}^3$, and orthogonally project the closed 3D chain onto the oriented plane $\hat n^\perp \cong \mathbb{C}$, obtaining complex vertices $z_0,\dots,z_{m-1} \in \mathbb{C}$ with projected edges $w_k := z_{k+1} - z_k$ (indices modulo $m$). Orthogonal projection preserves the component of $q_k \times q_{k+1}$ along $\hat n$, so $|A| = A_{\mathrm{signed}}(z) := \frac{1}{2}\operatorname{Im}\sum_{k=0}^{m-1} \overline{z_k} z_{k+1}$, while $|w_k|^2 \le |v_{k+1}|^2$ (with equality for all $k$ iff the chain lies in a plane parallel to $\hat n^\perp$).
+
+Take the discrete Fourier transform $\hat z_\ell := \sum_{k=0}^{m-1} z_k \omega^{-k\ell}$ with $\omega := e^{2\pi i/m}$. Then $z_k = m^{-1}\sum_{\ell=0}^{m-1} \hat z_\ell \omega^{k\ell}$ and $\hat w_\ell = (\omega^\ell - 1)\hat z_\ell$, so by Parseval's identity,
+\begin{align}
+\sum_{k=0}^{m-1} |w_k|^2 &= \frac{4}{m}\sum_{\ell=1}^{m-1} \sin^2\!\left(\frac{\pi\ell}{m}\right) |\hat z_\ell|^2, \label{eq:dft-E2}\\
+A_{\mathrm{signed}}(z) &= \frac{1}{2}\operatorname{Im}\!\left(\frac{1}{m}\sum_{\ell=0}^{m-1} |\hat z_\ell|^2 \omega^\ell\right)
+= \frac{1}{2m}\sum_{\ell=1}^{m-1} \sin\!\left(\frac{2\pi\ell}{m}\right) |\hat z_\ell|^2. \label{eq:dft-area}
+\end{align}
+For every $\ell \in \{1,\dots,m-1\}$, $\sin(\pi\ell/m) > 0$ and $\frac{\pi}{m} \le \frac{\pi\ell}{m} \le \pi - \frac{\pi}{m}$, whence $|\cot(\pi\ell/m)| \le \cot(\pi/m)$ with equality if and only if $\ell \in \{1, m-1\}$. Therefore,
+\begin{align}
+|A_{\mathrm{signed}}(z)|
+&\le \frac{1}{2m}\sum_{\ell=1}^{m-1} 2\sin\!\left(\frac{\pi\ell}{m}\right)\left|\cos\!\left(\frac{\pi\ell}{m}\right)\right| |\hat z_\ell|^2 \nonumber\\
+&\le \frac{\cot(\pi/m)}{4} \cdot \frac{4}{m}\sum_{\ell=1}^{m-1} \sin^2\!\left(\frac{\pi\ell}{m}\right) |\hat z_\ell|^2
+= \frac{1}{4\tan(\pi/m)}\sum_{k=0}^{m-1} |w_k|^2
+\le \frac{E_2}{4\tan(\pi/m)}.
+\label{eq:wirtinger-chain}
+\end{align}
+Multiplying by $4$ gives~\eqref{eq:l2-bound}. Equality requires (a) $|w_k| = |v_{k+1}|$ for all $k$ (planarity), (b) $\hat z_\ell = 0$ for all $\ell \notin \{0,1,m-1\}$, and (c) no cancellation between the opposite-sign modes $\ell=1$ and $\ell=m-1$ in~\eqref{eq:dft-area}, so at most one of $\hat z_1, \hat z_{m-1}$ is nonzero. Thus $z_k = c_0 + c e^{\pm 2\pi i k/m}$, which is precisely a regular convex $m$-gon.
+\end{proof}
+
+\begin{remark}[Exact rational sum-of-squares certificates for $m=3, 4$]
+For $m=4$ ($\tan(\pi/4)=1$), the proof of Theorem~\ref{thm:l2-action} collapses to the denominator-free identity
+\[
+E_2 \mp 4A_{\mathrm{signed}} = |z_0 - z_1 + z_2 - z_3|^2 + \bigl|(x_0 - x_2) \mp (y_1 - y_3)\bigr|^2 + \bigl|(y_0 - y_2) \pm (x_1 - x_3)\bigr|^2 \ge 0,
+\]
+whose vanishing directly characterizes positively or negatively oriented squares. For $m=3$ ($\tan(\pi/3)=\sqrt{3}$) with planar edges $u=(a,b)$, $v=(c,d)$, $w=-(u+v)$, it yields the exact degree-4 sum-of-squares identity
+\begin{multline*}
+4\bigl(E_2^2 - 48 A_{\mathrm{signed}}^2\bigr)
+= \bigl((2c+a)^2 + (2d+b)^2 - 3(a^2+b^2)\bigr)^2\\
++ 12\bigl((2c+a)a + (2d+b)b\bigr)^2 \ge 0.
+\end{multline*}
+Both identities are machine-checked over $\mathbb{Z}$ in our Lean~4 formalization (Section~\ref{sec:arch}).
+\end{remark}
+
+\begin{theorem}[Sharp $L^1$ action--curvature law for arbitrary 3D loops]
+\label{thm:l1-action}
+Every balanced $m$-kick qubit loop ($m \ge 3$) satisfies
+\begin{equation}
+\kappa \le \frac{S_{\mathrm{ret}}^2}{m\tan(\pi/m)}, \qquad \text{equivalently}\qquad
+S_{\mathrm{ret}} \ge S_{\min}(m,\kappa) := \sqrt{m\tan(\pi/m)\,\kappa}.
+\label{eq:l1-bound}
+\end{equation}
+For $\kappa > 0$, equality holds if and only if $(v_1,\dots,v_m)$ is a planar regular convex $m$-gon; every Pauli direction of $H_{\mathrm{geo}}$ is attained by rotating its plane in $\mathbb{R}^3$.
+\end{theorem}
+
+\begin{proof}
+Projecting orthogonally onto $\hat n^\perp \cong \mathbb{R}^2$ preserves $|A| = |A_{\mathrm{signed}}(P)|$ and satisfies $L(P) := \sum_{k=1}^m |w_k| \le \sum_{k=1}^m |v_k| = S_{\mathrm{ret}}$ (with strict inequality unless the 3D loop already lies in a plane parallel to $\hat n^\perp$). It therefore suffices to prove that every closed planar polygonal chain $P = (p_0,\dots,p_{m-1}, p_m = p_0)$ of $m \ge 1$ edges in $\mathbb{R}^2$ obeys
+\begin{equation}
+|A_{\mathrm{signed}}(P)| \le c_m L(P)^2, \qquad c_m := \begin{cases} 0, & m \in \{1, 2\}, \\ \dfrac{1}{4m\tan(\pi/m)}, & m \ge 3, \end{cases}
+\label{eq:planar-iso}
+\end{equation}
+with equality for $m \ge 3$ and $L(P) > 0$ if and only if $P$ is a regular convex $m$-gon.
+
+First observe that $g(x) := x\tan(\pi/x)$ is strictly decreasing on $[3,\infty)$, because $g'(x) = \frac{\sin(2\pi/x) - 2\pi/x}{2\cos^2(\pi/x)} < 0$ for $2\pi/x \in (0, 2\pi/3]$. Hence the constants satisfy strict monotonicity:
+\begin{equation}
+0 = c_1 = c_2 < c_3 < c_4 < \cdots < c_{m-1} < c_m.
+\label{eq:cm-mono}
+\end{equation}
+
+We prove~\eqref{eq:planar-iso} and its equality characterization by strong induction on $m$.
+\emph{Base cases $m \in \{1,2,3\}$.} For $m \in \{1,2\}$, $A_{\mathrm{signed}}(P) = 0$ identically. For $m = 3$ with side lengths $a,b,c \ge 0$ and perimeter $L = a+b+c$, Heron's formula and the cubic AM--GM inequality (machine-checked over $\mathbb{Z}$ in Lean~4) give
+\[
+16 A_{\mathrm{signed}}(P)^2 = L(L - 2a)(L - 2b)(L - 2c) \le L\left(\frac{L}{3}\right)^3 = \frac{L^4}{27} = \bigl(4 c_3 L^2\bigr)^2,
+\]
+with equality for $L > 0$ iff $a = b = c$ (an equilateral triangle).
+
+\emph{Inductive step ($m \ge 4$).} Assume~\eqref{eq:planar-iso} holds for all closed chains with fewer than $m$ edges, and let $P$ be any closed planar $m$-gon with $L(P) > 0$.
+
+\emph{Case 1: Zero-length edge or collinear consecutive edges.} If some edge has length $0$, or if two consecutive edges $p_{j-1}\to p_j \to p_{j+1}$ are collinear (including backtracking), deleting vertex $p_j$ produces a closed $(m-1)$-gon $P'$ with identical signed area $A_{\mathrm{signed}}(P') = A_{\mathrm{signed}}(P)$ (since $\triangle(p_{j-1},p_j,p_{j+1})$ has signed area $0$) and $L(P') \le L(P)$ by the triangle inequality. By the induction hypothesis and~\eqref{eq:cm-mono},
+\[
+|A_{\mathrm{signed}}(P)| = |A_{\mathrm{signed}}(P')| \le c_{m-1} L(P')^2 \le c_{m-1} L(P)^2 < c_m L(P)^2.
+\]
+
+\emph{Case 2: Self-intersecting (non-simple) chain.} Suppose no consecutive edges are degenerate or collinear, yet two non-adjacent closed edges $e_a = [p_{a-1}, p_a]$ and $e_b = [p_{b-1}, p_b]$ share a point $q \in e_a \cap e_b$. Splitting at $q$ decomposes $P$ into two closed chains $P_1, P_2$ sharing vertex $q$. Count edges $(k_1, k_2)$ in the three subcases:
+\begin{itemize}
+\item $q$ interior to both $e_a, e_b$: $k_1 + k_2 = m + 2$ with $k_1, k_2 \ge 3$ (since $e_a, e_b$ are non-adjacent), hence $k_1, k_2 \le m - 1$;
+\item $q$ a vertex of one edge and interior to the other: $k_1 + k_2 = m + 1$ with $k_1, k_2 \ge 2$, hence $k_1, k_2 \le m - 1$;
+\item $q = p_a = p_b$ a shared vertex: $k_1 + k_2 = m$ with $k_1, k_2 \ge 2$ (no zero-length edges), hence $k_1, k_2 \le m - 2$.
+\end{itemize}
+In all three subcases $1 \le k_1, k_2 \le m - 1$. Placing the origin at $q$, collinearity of $q$ with each split edge implies exact additivity of both perimeter and signed area: $L(P_1) + L(P_2) = L(P)$ and $A_{\mathrm{signed}}(P) = A_{\mathrm{signed}}(P_1) + A_{\mathrm{signed}}(P_2)$. Applying the induction hypothesis and~\eqref{eq:cm-mono},
+\begin{align*}
+|A_{\mathrm{signed}}(P)|
+&\le |A_{\mathrm{signed}}(P_1)| + |A_{\mathrm{signed}}(P_2)|
+\le c_{k_1} L(P_1)^2 + c_{k_2} L(P_2)^2 \\
+&\le c_{m-1}\bigl(L(P_1)^2 + L(P_2)^2\bigr)
+\le c_{m-1}\bigl(L(P_1) + L(P_2)\bigr)^2
+= c_{m-1} L(P)^2 < c_m L(P)^2.
+\end{align*}
+Thus every non-simple or degenerate chain satisfies~\eqref{eq:planar-iso} with \emph{strict} inequality.
+
+\emph{Case 3: Simple non-convex polygon.} If $P$ is a simple closed $m$-gon, $|A_{\mathrm{signed}}(P)|$ equals the positive area of its enclosed region $\Omega_P$. Its convex hull $Q = \conv(P)$ is a convex $k$-gon ($3 \le k \le m$) whose vertices are a subset of those of $P$, with $\Area(\Omega_P) \le \Area(Q)$ and $L(Q) \le L(P)$ (each hull edge is a chord no longer than the polygonal boundary arc of $P$ between its endpoints). If $P$ is non-convex then either $k < m$ (giving strict inequality via $c_k < c_m$) or $\Omega_P \subsetneq Q$ (strictly increasing area).
+
+\emph{Case 4: Convex $m$-gons.} Fix $L > 0$. By compactness of the space of closed planar $m$-gons of perimeter $L$ anchored at $p_0 = 0$, $|A_{\mathrm{signed}}|$ attains a global maximum at some $m$-gon $P^*$. Because a regular $m$-gon achieves $c_m L^2 > c_{m-1} L^2$, Cases~1--3 force $P^*$ to be a strictly convex $m$-gon with $m$ positive edges and no $\pi$-angles. Fixing all vertices of $P^*$ except $p_j$, the sum $|p_j - p_{j-1}| + |p_{j+1} - p_j|$ is constant, constraining $p_j$ to an ellipse with foci $p_{j-1}, p_{j+1}$; the height of $\triangle(p_{j-1}, p_j, p_{j+1})$ above the base $p_{j-1} p_{j+1}$ is uniquely maximized at the co-vertex where $|p_j - p_{j-1}| = |p_{j+1} - p_j|$. Hence $P^*$ is equilateral: $|w_k| = L/m$ for all $k$, so $\sum_{k=1}^m |w_k|^2 = L^2/m$. Applying Theorem~\ref{thm:l2-action} immediately yields
+\[
+|A_{\mathrm{signed}}(P^*)| \le \frac{1}{4\tan(\pi/m)}\sum_{k=1}^m |w_k|^2 = \frac{L^2}{4m\tan(\pi/m)} = c_m L^2,
+\]
+with equality if and only if $P^*$ is a regular convex $m$-gon. Multiplying~\eqref{eq:planar-iso} by $4$ and using $\kappa = 4|A|$ completes the proof.
+\end{proof}
+
+By Cauchy--Schwarz, $S_{\mathrm{ret}}^2/m \le E_2$, so Theorem~\ref{thm:l1-action} is strictly sharper than Theorem~\ref{thm:l2-action} on non-equilateral loops, while both share the exact same regular-polygon maximizers.
+
+\begin{corollary}[Switch price and continuum floor]
+\label{cor:switch}
+Three balanced kicks are the shortest nonflat qubit loop and require $S_{\mathrm{ret}} \ge 3^{3/4}\sqrt{\kappa}$. Allowing arbitrarily many switches $m \to \infty$ lowers the minimum retained action strictly monotonically only to the circular isoperimetric floor
+\begin{equation}
+\lim_{m\to\infty} S_{\min}(m,\kappa) = \sqrt{\pi\kappa}.
+\label{eq:continuum-floor}
+\end{equation}
+\end{corollary}
+
+Both laws are invariant under block-scalar shifts and govern retained action only; off-block couplings $V_j$ may be tuned independently to engineer the dissipative gap at their own laboratory cost.
+
+\section{Exact integer-Pauli architecture and machine-checked audit}
+\label{sec:arch}
+
+Consider two qubit blocks ($\cH = \mathbb{C}^2 \oplus \mathbb{C}^2$, $\cA = M_2(\mathbb{C}) \oplus M_2(\mathbb{C})$) and the four Hermitian Hamiltonians
+\begin{equation}
+H_j = \begin{pmatrix} h_j & V_j \\ V_j^* & h_j \end{pmatrix}, \qquad
+(h_1,h_2,h_3,h_4) = (X, Z, -X, -Z), \qquad
+(V_1,V_2,V_3,V_4) = (I, X, Z, Y).
+\label{eq:arch-H}
+\end{equation}
+Every retained block kick is traceless and unit-norm, $\sum_{j=1}^4 h_j = 0$ (balanced), and the full-Hamiltonian spectral norms are $\|H_1\| = 2$ and $\|H_2\| = \|H_3\| = \|H_4\| = \sqrt{2}$, giving $S_{\mathrm{full}} = 2 + 3\sqrt{2}$ and $g_{\mathrm{fwd}} = 2\sum_{j=1}^4 \|H_j\|^2 + 2\|H_{\mathrm{geo}}^{\mathrm{fwd}}\| = 2(4+2+2+2) + 4 = 24$.
+
+In each qubit block, the retained edges trace a unit square in the $x$-$z$ plane, giving
+\begin{equation}
+H_{\mathrm{geo}}^{\mathrm{fwd}} = 2Y \oplus 2Y, \qquad
+H_{\mathrm{geo}}^{\mathrm{rev}} = -2Y \oplus -2Y, \qquad
+F_{\mathrm{fwd,rev}} = 4Y \oplus 4Y,
+\label{eq:arch-hgeo}
+\end{equation}
+with single-orientation curvature $\kappa = \osc_\cA(H_{\mathrm{geo}}^{\mathrm{fwd}}) = 4$, retained action $S_{\mathrm{ret}} = 4$, quadratic action $E_2 = 4$, and forward--reverse diamond coefficient $\osc_\cA(F_{\mathrm{fwd,rev}}) = 8$. Since both $S_{\mathrm{ret}}^2/[4\tan(\pi/4)] = 4$ and $E_2/\tan(\pi/4) = 4$, the protocol~\eqref{eq:arch-H} simultaneously saturates Theorems~\ref{thm:l1-action} and~\ref{thm:l2-action}.
+
+For the off-block leakage frame, Proposition~\ref{prop:primitivity} applies directly: $V_1 = I$ forces $X_1 = X_2$ for any $X = X_1 \oplus X_2 \in \ker G$, and $V_2 = X, V_3 = Z, V_4 = Y$ force $[X, X_1] = [Z, X_1] = [Y, X_1] = 0$, whence $X_1 = X_2 \in \mathbb{C} I_2$ and $\ker G = \mathbb{C} I_4$ (primitive). Evaluating $G = \frac{1}{2}\sum_{j=1}^4 K_j$ on the eight orthogonal Pauli-block basis elements $\{(P, P), (P, -P) : P \in \{I, X, Y, Z\}\}$ diagonalizes $G$ exactly with characteristic polynomial
+\begin{equation}
+\det(\lambda I_8 - G) = \lambda (\lambda - 4)^6 (\lambda - 8),
+\label{eq:arch-charpoly}
+\end{equation}
+yielding exact half-Gram spectrum $\{0, 4, 4, 4, 4, 4, 4, 8\}$ and dissipative spectral gap $4$.
+
+\begin{table}[t]
+\centering
+\caption{Exact and independently verified quantities for the Section~\ref{sec:arch} integer-Pauli architecture~\eqref{eq:arch-H}.}
+\label{tab:arch}
+\footnotesize
+\begin{tabular}{@{}p{4.8cm}p{2.9cm}p{5.8cm}@{}}
+\toprule
+Quantity & Exact value & Verification route \\
+\midrule
+Forward $H_{\mathrm{geo}}^{\mathrm{fwd}}$ & $2Y \oplus 2Y$ & Lean~4 (\texttt{arch\_twoHgeo\_fwd}) + SymPy \\
+Reverse $H_{\mathrm{geo}}^{\mathrm{rev}}$ & $-2Y \oplus -2Y$ & Lean~4 (\texttt{arch\_twoHgeo\_rev}) + SymPy \\
+Forward--reverse flux $F_{\mathrm{fwd,rev}}$ & $4Y \oplus 4Y$ & Lean~4 (\texttt{arch\_flux\_fwd\_rev}) + SymPy \\
+Single-orientation curvature $\kappa$ & $4$ & Exact block spectrum + Lean~4 \\
+Retained $L^1$/$L^2$ actions $(S_{\mathrm{ret}}, E_2)$ & $(4, 4)$ & Exact Pauli norms; saturates Thms.~\ref{thm:l1-action}--\ref{thm:l2-action} \\
+Full spectral action $S_{\mathrm{full}}$ / $g_{\mathrm{fwd}}$ & $2 + 3\sqrt{2}$ / $24$ & Exact SymPy eigenvalue spectrum \\
+Forward--reverse diamond coeff. & $8$ & Lemma~\ref{lem:diamond-ad} + primal--dual bracket $[8, 8]$ \\
+Stokes law (all $24^2 = 576$ pairs) & $0$ residual & Exact SymPy (zero-float) \\
+Half-Gram char.\ poly.\ / gap & $\lambda(\lambda-4)^6(\lambda-8)$ / $4$ & Lean~4 (all 8 eigenmodes) + SymPy \\
+Fixed-point algebra $\ker G$ & $\mathbb{C} I_4$ (primitive) & Lean~4 (\texttt{arch\_fixed\_algebra\_primitive}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Three-layer reproducible verification.}
+The accompanying MIT repository \url{https://github.com/lluiseriksson/operational-curvature-heisenberg-cut-v2} (release \texttt{v1.0.0}) separates formal, symbolic, and numerical verification strictly:
+\begin{enumerate}
+\item \emph{Standalone zero-Mathlib Lean~4.36.0 formalization} (\texttt{lean/OperationalCurvature.lean}, audited via \texttt{lean/AuditAxioms.lean} with \texttt{lean -DwarningAsError=true}): 30 exported declarations with zero \texttt{sorry}, zero warnings, zero \texttt{native\_decide}, and zero custom axioms (summarized in Table~\ref{tab:lean}).
+\item \emph{AST-audited zero-float exact SymPy verifier} (\texttt{src/verify\_zero\_float.py}, enforced by \texttt{pytest -W error} in \texttt{tests/test\_zero\_float.py}): forbids all float literals, \texttt{float()}, \texttt{evalf()}, and numeric libraries; certifies the Jacobi adjoint identity, Lemma~\ref{lem:diamond-ad} pure-state witness, $3\times 3$ Schur--Horn construction, exact regular $m$-gon saturation ($m \in \{3,4,5,6,8,12\}$ via exact minimal polynomials), all $576$ permutation pairs of~\eqref{eq:arch-H}, exact full-space GKLS restriction $\widetilde{\cD}|_\cA = -G$, and~\eqref{eq:arch-charpoly}.
+\item \emph{Separated deterministic numerical campaign} (\texttt{src/numerical\_campaign.py}, fixed seed \texttt{20260810}): computes mathematically certified primal--dual diamond-norm brackets (ancilla-free pure-state lower bound vs.\ exact Choi Jordan-splitting CP upper bound $\|\Tr_{\mathrm{out}}(J_+)\| + \|\Tr_{\mathrm{out}}(J_-)\|$), yielding $[8.0, 8.0]$ to $10^{-15}$ for $-i\ad_{F_{\mathrm{fwd,rev}}}\cE$, a log--log Stokes remainder slope of $3.078$ (matching $\tau^3$, Fig.~\ref{fig:stokes-zeno}a), a diffusive Zeno convergence slope of $-0.502$ (matching $n^{-1/2}$, Fig.~\ref{fig:stokes-zeno}b), a maximum $576$-pair superoperator residual of $1.44 \times 10^{-8}$ at $\tau = 10^{-3}$, and $2{,}000$ seeded random 3D closed loops (generically producing non-simple planar projections) achieving maximum ratios $\kappa / (S_{\mathrm{ret}}^2 / [m\tan(\pi/m)]) = 0.9963 \le 1$ and $\kappa / (E_2 / \tan(\pi/m)) = 0.9951 \le 1$ (Fig.~\ref{fig:action}).
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_stokes_and_zeno.pdf}
+\caption{Certified diamond-norm verification on the four-kick integer-Pauli architecture~\eqref{eq:arch-H}. (a) After subtracting the discrete Stokes quadratic term $-i\tau^2\ad_{F_{\mathrm{fwd,rev}}}\cE$, the certified diamond-norm bracket for $\|R_{\mathrm{fwd,rev}}(\tau)\|_\diamond$ scales as $\tau^3$ (fitted dual-certificate slope $3.078$) and stays strictly below the Theorem~\ref{thm:stokes} bound $\frac{8}{3} S_{\mathrm{full}}^3 \tau^3$. (b) At diffusive scaling ($t = 1/4$), the diamond-norm error $\|W_{\mathrm{fwd}}(\sqrt{t/n})^n - e^{t\cL_{\mathrm{fwd}}}\cE\|_\diamond$ decays as $n^{-1/2}$ (fitted slope $-0.502$) strictly below the Theorem~\ref{thm:zeno} non-asymptotic bound~\eqref{eq:zeno-rate}.}
+\label{fig:stokes-zeno}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{../figures/fig2_polygonal_action_law.pdf}
+\caption{Sharp $L^1$ polygonal action frontier $S_{\min}(m, 1) = \sqrt{m\tan(\pi/m)}$ (solid curve, Theorem~\ref{thm:l1-action}) approaching the continuum floor $\sqrt{\pi} \approx 1.7725$ (dashed line, Corollary~\ref{cor:switch}), compared against $2{,}000$ seeded random closed 3D loops ($200$ per $m \in \{3,\dots,12\}$, seed \texttt{20260810}). The star marks the Section~\ref{sec:arch} four-kick integer-Pauli square ($m=4$, $S_{\mathrm{ret}}/\sqrt{\kappa} = 2$).}
+\label{fig:action}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Summary of the 30 machine-checked Lean~4.36.0 declarations in \texttt{lean/OperationalCurvature.lean} (zero \texttt{sorry}, zero warnings, zero custom axioms).}
+\label{tab:lean}
+\footnotesize
+\begin{tabular}{@{}p{3.0cm}p{7.6cm}p{3.0cm}@{}}
+\toprule
+Mathematical layer & Key Lean~4 declarations & Paper link \\
+\midrule
+Block algebra \& Jacobi & \texttt{jacobi\_ad\_mat2}, \texttt{pinch\_idempotent}, \texttt{pinch\_trace\_preserving}, \texttt{diag\_comm\_zero} & Secs.~\ref{sec:setup}, \ref{sec:stokes}, Cor.~\ref{cor:classical} \\
+Combinatorial Stokes & \texttt{relSign\_antisymm}, \texttt{stokes\_orientation\_cocycle}, \texttt{stokes\_pair\_factor} & Thms.~\ref{thm:stokes}, \ref{thm:zeno} \\
+Pure-state witness & \texttt{pure\_state\_witness\_eq\_diff\_Y}, \texttt{pure\_state\_witness\_sq} & Lemma~\ref{lem:diamond-ad} \\
+Universality \& threshold & \texttt{two\_kick\_balanced\_flat}, \texttt{three\_kick\_balanced\_universal}, \texttt{four\_kick\_balanced\_universal} & Thm.~\ref{thm:universality} \\
+Qubit area \& SOS bounds & \texttt{pauli\_commutator\_cross}, \texttt{qubit\_twoHgeo\_eq\_neg\_twoArea}, \texttt{triangle\_l1\_isoperimetric}, \texttt{triangle\_l2\_bound}, \texttt{quad\_wirtinger\_bound}, \texttt{quad\_wirtinger\_equality\_iff\_square} & Sec.~\ref{sec:action}, Thms.~\ref{thm:l2-action}, \ref{thm:l1-action} \\
+Postselection bound & \texttt{postselection\_rare\_branch\_bound} & Prop.~\ref{prop:postselection}, App.~\ref{app:postselection} \\
+Sec.~\ref{sec:arch} architecture & \texttt{arch\_retained\_balanced}, \texttt{arch\_twoHgeo\_fwd}, \texttt{arch\_flux\_fwd\_rev}, \texttt{arch\_half\_gram\_spectrum\_all\_8}, \texttt{arch\_fixed\_algebra\_primitive} & Sec.~\ref{sec:arch}, Table~\ref{tab:arch} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Interpretation, limits, and falsifiability}
+\label{sec:limits}
+
+The fixed degenerate measurement performs two logically orthogonal roles at the same $\tau^2$ scale: its off-block sector $V_j = (\id - \cE)(H_j)$ turns virtual excursions into the order-independent GKLS dissipator $\widetilde{\cD}$, whereas its retained noncommutative sector $h_j = \cE(H_j)$ turns permutation order into the geometric curvature $F_{\sigma,\pi}$. Changing $V_j$ at fixed $h_j$ tunes the dissipative gap without perturbing curvature; changing $h_j$ at fixed $V_j$ steers holonomy without perturbing the leakage Gramian.
+
+The theory has clear scope boundaries and failure modes:
+\begin{itemize}
+\item \emph{Structural flatness:} Curvature vanishes identically for rank-one records ($d_a = 1$, Corollary~\ref{cor:classical}), pairwise commuting retained kicks (Corollary~\ref{cor:adjacent}), or balanced two-kick loops (Theorem~\ref{thm:universality}).
+\item \emph{Contextual erasure:} A nonzero structural flux $F_{\sigma,\pi}$ can be hidden by restricted input preparation $\cU$ or downstream dephasing $\cT$ whenever $\cT\ad_{F_{\sigma,\pi}}\cE\cU = 0$ (Proposition~\ref{prop:context}).
+\item \emph{Balance and finite dimensions:} Without first-order balance ($\sum_j h_j \in \cZ(\cA)$), an $O(\tau)$ ballistic drift dominates the diffusive scaling. Finite dimensionality avoids unbounded-generator domain subtleties.
+\item \emph{Higher-rank action optimality:} Theorems~\ref{thm:l2-action} and~\ref{thm:l1-action} are sharp specifically for a two-dimensional qubit block. Optimal synthesis for higher-rank blocks ($d_a \ge 3$) leads to a noncommutative matrix isoperimetric / inverse-commutator problem governed by Horn--Littlewood--Richardson inequalities, investigated in companion works~\cite{Eriksson2026ForgottenOrder,Eriksson2026MatrixIsoperimetry,Eriksson2026FourLevelCost}.
+\end{itemize}
+
+Every main theorem is directly falsifiable: a counterexample to~\eqref{eq:stokes} would violate convergence of $\tau^{-2}(W_\sigma(\tau)-W_\pi(\tau))$ to $-i\ad_{F_{\sigma,\pi}}\cE$; a counterexample to~\eqref{eq:diamond-limit} would separate $\|-i\ad_F\cE\|_\diamond$ from $\osc_\cA(F)$; and a counterexample to~\eqref{eq:l1-bound} or~\eqref{eq:l2-bound} would exhibit a balanced qubit loop exceeding the regular-$m$-gon ceiling.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+A fixed degenerate record projection endows the space of short-operation orderings with an exact, ancilla-free measurable non-Abelian curvature. Pairwise inversions yield a discrete Stokes flux $F_{\sigma,\pi}$; its exact diamond norm equals the maximal block spectral diameter $\osc_\cA(F_{\sigma,\pi})$; first-order balance integrates it at rate $O(n^{-1/2})$ into distinct diffusive quantum Markov semigroups sharing a common leakage dissipator; and in a qubit block its synthesis cost is sharply governed by both $L^1$ polygonal isoperimetry and $L^2$ discrete Wirtinger optimality. Degenerate records are the minimal quantum substrate, three balanced kicks are the minimal nonflat loop, and regular planar polygons are the unique finite-switch optimal controls.
+
+\paragraph{Data and code availability.}
+All LaTeX sources, the standalone zero-Mathlib Lean~4.36.0 formalization and axiom audit, the AST-audited zero-float SymPy verifier and \texttt{pytest} suite, the separated deterministic numerical campaign, JSON certificates, and vector PDF figures are archived under MIT (code) and CC-BY-4.0 / CC0-1.0 (manuscript/data) licenses at \url{https://github.com/lluiseriksson/operational-curvature-heisenberg-cut-v2} (release \texttt{v1.0.0}) and AIRR record \url{https://airr.science/papers/ARR-2026-0FF03PQCTD89KBTM/}. No external experimental datasets are used.
+
+\paragraph{AI-assistance disclosure.}
+This work was directed by Lluis Eriksson, who verified every mathematical statement and proof. AI systems (OpenAI Codex in v1; Google Antigravity in this v2 upgrade) assisted with literature verification, proof strengthening, Lean~4 formalization, symbolic and numerical verification code, figure generation, and manuscript editing. Responsibility for all claims remains solely with the author.
+
+\appendix
+
+\section{Second-order word algebra}
+\label{app:word-algebra}
+
+Put $D_j := \ad_{H_j}$ on $\cB(\cH)$. For $X \in \cA$, decomposing $H_j = h_j + V_j$ with $h_j = \cE(H_j) \in \cA$ and $V_j = (\id - \cE)(H_j)$ gives $\cE D_j(X) = [h_j, X] = A_j(X)$ and $(\id - \cE)D_j(X) = [V_j, X] = C_j(X)$. Therefore,
+\[
+\cE D_j^2 \cE(X) = \cE D_j\bigl(\cE D_j(X) + (\id - \cE)D_j(X)\bigr) = A_j^2(X) + K_j(X).
+\]
+Hence each pinched kick factor restricted to $\cA$ expands as
+\begin{equation}
+T_j(\tau) := \cE e^{-i\tau D_j}\cE\big|_\cA = I - i\tau A_j - \frac{\tau^2}{2}(A_j^2 + K_j) + O_\diamond(|\tau|^3).
+\label{eq:factor-exp}
+\end{equation}
+Multiplying $T_{\sigma_m}(\tau) \cdots T_{\sigma_1}(\tau)$ in order $\sigma$ yields
+\begin{equation}
+W_\sigma(\tau)\big|_\cA = I - i\tau \sum_{j=1}^m A_j - \frac{\tau^2}{2}\sum_{j=1}^m (A_j^2 + K_j) - \tau^2 \sum_{1 \le r < s \le m} A_{\sigma_s} A_{\sigma_r} + O_\diamond(|\tau|^3).
+\label{eq:word-exp}
+\end{equation}
+Subtracting~\eqref{eq:word-exp} for two permutations cancels all single-label terms (including every leakage Gramian $K_j$) and leaves only the inverted commutators $[A_j, A_k] = -i\ad_{i[h_j,h_k]}|_\cA$. Under first-order balance $\sum_j A_j = 0$, the identity $0 = (\sum_j A_j)^2 = \sum_j A_j^2 + \sum_{r<s}(A_{\sigma_s}A_{\sigma_r} + A_{\sigma_r}A_{\sigma_s})$ rearranges~\eqref{eq:word-exp} to
+\[
+-\frac{1}{2}\sum_{j=1}^m A_j^2 - \sum_{1 \le r < s \le m} A_{\sigma_s} A_{\sigma_r}
+= \frac{1}{2}\sum_{1 \le r < s \le m} [A_{\sigma_r}, A_{\sigma_s}]
+= -i\ad_{H_{\mathrm{geo}}^\sigma}\big|_\cA,
+\]
+recovering $\cL_\sigma = -\frac{1}{2}\sum_j K_j - i\ad_{H_{\mathrm{geo}}^\sigma}|_\cA$ in~\eqref{eq:Hgeo-L}.
+
+\section{Normalization under a rare postselection branch}
+\label{app:postselection}
+
+Let $A := \cJ(W_\sigma(\tau)(\rho)) \succeq 0$ and $B := \cJ(W_\pi(\tau)(\rho)) \succeq 0$ be subnormalized branch outputs with $p = \Tr A \ge \eta > 0$ and $q = \Tr B \ge \eta > 0$. By the triangle inequality, $\|B\|_1 = \Tr B = q$, and $|p - q| = |\Tr(A - B)| \le \|A - B\|_1$,
+\begin{align}
+\left\|\frac{A}{p} - \frac{B}{q}\right\|_1
+&\le \left\|\frac{A - B}{p}\right\|_1 + \left\|B\left(\frac{1}{p} - \frac{1}{q}\right)\right\|_1
+= \frac{\|A - B\|_1}{p} + \frac{|q - p|}{p}
+\le \frac{2\|A - B\|_1}{\eta}.
+\label{eq:rare-branch}
+\end{align}
+Dividing by $2$, using $\|A - B\|_1 \le \|\cJ(W_\sigma(\tau) - W_\pi(\tau))\|_\diamond$, and combining with the trivial trace-distance ceiling $1$ proves Proposition~\ref{prop:postselection}. To verify sharpness of the $1/\eta$ scaling, take classical subnormalized branch outputs $A = \eta |0\rangle\langle 0|$ and $B = \eta |1\rangle\langle 1|$: their unconditioned trace distance is $\frac{1}{2}\|A - B\|_1 = \eta$, whereas their normalized conditional trace distance is $\frac{1}{2}\|A/\eta - B/\eta\|_1 = 1$.
+
+\section{Verification conventions}
+\label{app:conventions}
+
+The numerical campaign uses column-major vectorization $\operatorname{vec}(AXB) = (B^T \otimes A)\operatorname{vec}(X)$ and Choi matrix $J(\Phi) = \sum_{i,j} |i\rangle\langle j| \otimes \Phi(|i\rangle\langle j|)$. For any Hermiticity-preserving superoperator $\Phi$, decomposing the Hermitian matrix $J(\Phi) = J_+ - J_-$ into positive and negative spectral parts splits $\Phi = \Phi_+ - \Phi_-$ into completely positive maps, furnishing the rigorous dual upper certificate $\|\Phi\|_\diamond \le \|\Tr_{\mathrm{out}}(J_+)\| + \|\Tr_{\mathrm{out}}(J_-)\|$ alongside the primal pure-state lower witness $\max_\rho \|\Phi(\rho)\|_1 \le \|\Phi\|_\diamond$. All exact algebraic, permutation, spectral, and isoperimetric identities are verified without floating-point arithmetic in Lean~4.36.0 and SymPy; the seeded ($20260810$) random 3D polygon test provides supplementary stress-testing only and does not replace Theorem~\ref{thm:l1-action} or Theorem~\ref{thm:l2-action}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,72 @@
+{
+  "algebra_and_lemma41": {
+    "jacobi_ad_verified": true,
+    "lemma41_pure_state_witness_verified": true,
+    "lemma41_eigenvalues": [
+      "-lambda_minus/2 + lambda_plus/2",
+      "lambda_minus/2 - lambda_plus/2"
+    ]
+  },
+  "universality_and_schur_horn": {
+    "two_kick_flat": true,
+    "three_kick_universal": true,
+    "four_kick_universal": true,
+    "schur_horn_3x3_verified": true
+  },
+  "qubit_action_laws": {
+    "pauli_cross_identity_verified": true,
+    "regular_polygons_exact": [
+      {
+        "m": 3,
+        "S_ret": "3",
+        "E_2": "3",
+        "kappa": "sqrt(3)"
+      },
+      {
+        "m": 4,
+        "S_ret": "4",
+        "E_2": "4",
+        "kappa": "4"
+      },
+      {
+        "m": 5,
+        "S_ret": "5",
+        "E_2": "5",
+        "kappa": "5/sqrt(5 - 2*sqrt(5))"
+      },
+      {
+        "m": 6,
+        "S_ret": "6",
+        "E_2": "6",
+        "kappa": "6*sqrt(3)"
+      },
+      {
+        "m": 8,
+        "S_ret": "8",
+        "E_2": "8",
+        "kappa": "8 + 8*sqrt(2)"
+      },
+      {
+        "m": 12,
+        "S_ret": "12",
+        "E_2": "12",
+        "kappa": "12*sqrt(3) + 24"
+      }
+    ],
+    "triangle_l2_sos_verified": true
+  },
+  "section9_architecture": {
+    "S_ret": "4",
+    "S_full": "2 + 3*sqrt(2)",
+    "H_geo_fwd_block": "2*Y",
+    "H_geo_rev_block": "-2*Y",
+    "F_fwd_rev": "4*Y (+) 4*Y",
+    "kappa_single_orientation": 4,
+    "diamond_coeff_fwd_rev": 8,
+    "stokes_pairs_verified": 576,
+    "half_gram_charpoly": "lambda*(lambda - 8)*(lambda - 4)**6",
+    "half_gram_gap": 4,
+    "primitive_fixed_dim": 1,
+    "gkls_restriction_exact": true
+  }
+}
