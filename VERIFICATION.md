@@ -2,7 +2,7 @@
 
 **Title:** Operational Curvature of the Heisenberg Cut: Exact Diamond Readout, a Discrete Stokes Law, and Sharp Action Bounds for Dissipative Zeno Holonomy  
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden — `editor@airr.science`)  
-**Repository:** `https://github.com/lluiseriksson/operational-curvature-heisenberg-cut-v2` (tag `v1.0.1`)  
+**Repository:** `https://github.com/lluiseriksson/operational-curvature-heisenberg-cut-v2` (tag `v1.0.2`)  
 **Canonical Record:** `https://airr.science/papers/ARR-2026-0FF03PQCTD89KBTM/`
 
 ## 1. Standalone Zero-Mathlib Lean 4.36.0 Formalization

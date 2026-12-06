@@ -5,7 +5,7 @@
 - **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden — `editor@airr.science`)
 - **Date:** 2026-12-06
 - **Subjects:** Quantum Physics
-- **Code & Formalization Repository:** https://github.com/lluiseriksson/operational-curvature-heisenberg-cut-v2 (release `v1.0.1`)
+- **Code & Formalization Repository:** https://github.com/lluiseriksson/operational-curvature-heisenberg-cut-v2 (release `v1.0.2`)
 
 ## Abstract
 

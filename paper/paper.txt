@@ -5,7 +5,7 @@ Exact Diamond Readout, a Discrete Stokes Law, and Sharp Action Bounds
 for Dissipative Zeno Holonomy
 Lluis Eriksson
 Independent Researcher, Östersund, Sweden
-editor@airr.science
+lluiseriksson@gmail.com · editor@airr.science
 
 6 December 2026
 
@@ -74,7 +74,7 @@ Section 9 architecture layers are machine-checked in standalone zero-Mathlib Lea
 (30 declarations, zero sorry, zero warnings, zero custom axioms), complemented by an
 AST-audited zero-float SymPy verifier and a separated numerical campaign at https:
 //github.com/lluiseriksson/operational-curvature-heisenberg-cut-v2
-(v1.0.1) and https://airr.science/papers/ARR-2026-0FF03PQCTD89KBTM/.
+(v1.0.2) and https://airr.science/papers/ARR-2026-0FF03PQCTD89KBTM/.
 
 1
 
@@ -1575,7 +1575,7 @@ det(λI8 − G) = λ(λ − 4)6 (λ − 8),
 yielding exact half-Gram spectrum {0, 4, 4, 4, 4, 4, 4, 8} and dissipative spectral gap 4.
 Three-layer reproducible verification. The accompanying MIT repository https:
 //github.com/lluiseriksson/operational-curvature-heisenberg-cut-v2 (release
-v1.0.1) separates formal, symbolic, and numerical verification strictly:
+v1.0.2) separates formal, symbolic, and numerical verification strictly:
 1. Standalone zero-Mathlib Lean 4.36.0 formalization (lean/OperationalCurvature.lean,
 audited via lean/AuditAxioms.lean with lean -DwarningAsError=true): 30 exported declarations with zero sorry, zero warnings, zero native_decide, and zero
 custom axioms (summarized in Table 2).
@@ -1749,7 +1749,7 @@ formalization and axiom audit, the AST-audited zero-float SymPy verifier and pyt
 the separated deterministic numerical campaign, JSON certificates, and vector PDF figures
 are archived under MIT (code) and CC-BY-4.0 / CC0-1.0 (manuscript/data) licenses at
 https://github.com/lluiseriksson/operational-curvature-heisenberg-cut-v2
-(release v1.0.1) and AIRR record https://airr.science/papers/ARR-2026-0FF03PQCT
+(release v1.0.2) and AIRR record https://airr.science/papers/ARR-2026-0FF03PQCT
 D89KBTM/. No external experimental datasets are used.
 16
 
